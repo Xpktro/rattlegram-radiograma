@@ -1,7 +1,9 @@
 # Rattlegram Plus Plus
 
+> **Rattlegram Radiograma** is a fork of [Rattlegram Plus Plus](https://github.com/doodlecomms/Rattlegram_Plus_Plus) by doodlecomms. It adds radiograms: a form to write them, sent and received as text messages. The features described below come from the original project.
+
 <p align="center">
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/doodlecomms/Rattlegram_Plus_Plus"><img alt="Add to Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="56"></a><br>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Xpktro/rattlegram-radiograma"><img alt="Add to Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="56"></a><br>
   Don't have Obtainium yet? <a href="https://obtainium.imranr.dev">Install it first</a>, then come back and tap the badge.
 </p>
 <p align="center">
@@ -9,11 +11,7 @@
   With <a href="https://obtainium.imranr.dev">Obtainium</a> installed, <b>tap the badge on your phone</b> and Rattlegram Plus Plus is filled in for you — just tap <b>Add</b>, then <b>Install</b>. See <a href="#install">Install</a>.
 </p>
 <p align="center">
-  <a href="https://github.com/doodlecomms/Rattlegram_Plus_Plus/releases/latest/download/RattlegramPlusPlus.apk"><img alt="Download the latest APK" src="https://img.shields.io/badge/%E2%AC%87%20Download-Latest%20APK-orange?style=for-the-badge&logo=android&logoColor=white" height="56"></a>
-</p>
-<p align="center">
-  <b>On your phone?</b> Tap the button above. <b>On a computer?</b> Scan this with your phone:<br>
-  <a href="https://github.com/doodlecomms/Rattlegram_Plus_Plus/releases/latest/download/RattlegramPlusPlus.apk"><img alt="QR code: download the latest APK" src="docs/download-qr.png" width="180"></a>
+  <a href="https://github.com/Xpktro/rattlegram-radiograma/releases/latest/download/RattlegramRadiograma.apk"><img alt="Download the latest APK" src="https://img.shields.io/badge/%E2%AC%87%20Download-Latest%20APK-orange?style=for-the-badge&logo=android&logoColor=white" height="56"></a>
 </p>
 
 Short text messages sent as sound — through the phone's speaker and microphone, a cable to a radio, or **wirelessly over Bluetooth to a BTech UV-Pro / Vero VR-N76**. No Wi-Fi or cellular network needed.
@@ -64,18 +62,18 @@ Rattlegram Plus Plus is an independent fork of [Rattlegram Plus](https://github.
 
 ### With Obtainium (best, preferred)
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/doodlecomms/Rattlegram_Plus_Plus"><img alt="Add to Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48"></a><br>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Xpktro/rattlegram-radiograma"><img alt="Add to Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="48"></a><br>
 Don't have Obtainium yet? [Install it first](https://obtainium.imranr.dev), then come back and tap the badge.
 
 [Obtainium](https://obtainium.imranr.dev) is a free, open-source Android app that installs apps directly from their GitHub releases and **keeps checking for updates**. When a new version of Rattlegram Plus Plus is released, Obtainium notifies you and updates it with one tap, so you never have to come back here to look for a new APK.
 
 1. Install Obtainium from [obtainium.imranr.dev](https://obtainium.imranr.dev).
-2. On your phone, tap the **Obtainium badge** above. Obtainium opens with Rattlegram Plus Plus already filled in; tap **Add**. *(If the badge doesn't open Obtainium, tap **Add App** in Obtainium and paste `https://github.com/doodlecomms/Rattlegram_Plus_Plus`.)*
+2. On your phone, tap the **Obtainium badge** above. Obtainium opens with Rattlegram Plus Plus already filled in; tap **Add**. *(If the badge doesn't open Obtainium, tap **Add App** in Obtainium and paste `https://github.com/Xpktro/rattlegram-radiograma`.)*
 3. Tap **Install**, allow Obtainium to install unknown apps when Android asks, then open the app and allow the microphone (needed to receive) and, if you want GPS features, location.
 
 ### Direct download
 
-1. Download the latest APK: **[RattlegramPlusPlus.apk](https://github.com/doodlecomms/Rattlegram_Plus_Plus/releases/latest/download/RattlegramPlusPlus.apk)** (always the newest version; older ones are on the [Releases page](https://github.com/doodlecomms/Rattlegram_Plus_Plus/releases)).
+1. Download the latest APK: **[RattlegramRadiograma.apk](https://github.com/Xpktro/rattlegram-radiograma/releases/latest/download/RattlegramRadiograma.apk)** (always the newest version; older ones are on the [Releases page](https://github.com/Xpktro/rattlegram-radiograma/releases)).
 2. Allow your browser or file manager to install unknown apps when Android asks.
 3. Install and open it, then allow the microphone (needed to receive) and, if you want GPS features, location.
 
@@ -128,8 +126,8 @@ Danger Zone → Password: **Generate Random Password**, then **Show QR** on one 
 ## Building from source
 
 ```bash
-git clone https://github.com/doodlecomms/Rattlegram_Plus_Plus.git
-cd Rattlegram_Plus_Plus
+git clone --branch radiograma https://github.com/Xpktro/rattlegram-radiograma.git
+cd rattlegram-radiograma
 ./gradlew assembleDebug
 ```
 

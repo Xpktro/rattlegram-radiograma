@@ -83,7 +83,7 @@ jobs:
       - name: Publish the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" RattlegramRadiograma.apk --title "Rattlegram Radiograma ${GITHUB_REF_NAME#radiograma-}" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" RattlegramRadiograma.apk --repo "$GITHUB_REPOSITORY" --title "Rattlegram Radiograma ${GITHUB_REF_NAME#radiograma-}" --generate-notes
       - name: Remove the signing key
         if: always()
         run: rm -f keystore.properties "$RUNNER_TEMP/release.jks"

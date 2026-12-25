@@ -117,7 +117,6 @@ El mensaje de texto que resulta del decodificador COFDMTV es el único dato que 
 	<string name="about">Acerca de Rattlegram Radiograma</string>
 	<string name="about_text">Rattlegram Radiograma %1$s
 \nhttps://github.com/Xpktro/rattlegram-radiograma
-\n\nInformar de un problema o sugerir una función:\nhttps://github.com/Xpktro/rattlegram-radiograma/issues
 \n\nBasado en Rattlegram Plus Plus de doodlecomms\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus
 \n\nen Rattlegram Plus de BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
 \n\ny en Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram

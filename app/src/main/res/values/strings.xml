@@ -124,7 +124,6 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<string name="about">About Rattlegram Radiograma</string>
 	<string name="about_text">Rattlegram Radiograma %1$s
 \nhttps://github.com/Xpktro/rattlegram-radiograma
-\n\nReport a problem or suggest a feature:\nhttps://github.com/Xpktro/rattlegram-radiograma/issues
 \n\nBased on Rattlegram Plus Plus by doodlecomms\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus
 \n\non Rattlegram Plus by BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
 \n\nand on Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram

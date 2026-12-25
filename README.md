@@ -159,10 +159,6 @@ Without that file, `./gradlew assembleRelease` falls back to the debug key.
 | Internet | Map display for received locations |
 | USB device access | Only with optional Hamlib rig control: Android asks for access to the USB CAT adapter when you tap Connect (no app permission is added) |
 
-## Reporting a problem
-
-Found a bug or have a suggestion? [Open an issue](https://github.com/Xpktro/rattlegram-radiograma/issues). Please say which version you have (Menu → About), your phone model and Android version, and, if it involves a radio, which radio and how it is connected.
-
 ## Credits and license
 
 - **Rattlegram** — Copyright 2022 aicodix GmbH, BSD Zero Clause License. Modem, polar codes and DSP: [aicodix/modem](https://github.com/aicodix/modem), [aicodix/code](https://github.com/aicodix/code), [aicodix/dsp](https://github.com/aicodix/dsp).

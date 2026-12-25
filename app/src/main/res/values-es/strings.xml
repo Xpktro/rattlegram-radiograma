@@ -109,12 +109,12 @@
 \n\nADVERTENCIA:\nLas frecuencias de muestreo más altas (44.1 y 48 kHz) permiten portadoras por encima de 16 kHz para transmitir en ultrasonido. La exposición prolongada a sonidos muy agudos puede dañar su oído, aunque no los oiga.
 	</string>
 	<string name="privacy_policy">Política de privacidad</string>
-	<string name="privacy_policy_text">Para decodificar mensajes de texto codificados en COFDMTV, Rattlegram Plus Plus necesita acceso al micrófono.
-El acceso al micrófono se considera un permiso delicado y usted tiene derecho a saber qué hace Rattlegram Plus Plus con él:
+	<string name="privacy_policy_text">Para decodificar mensajes de texto codificados en COFDMTV, Rattlegram Radiograma necesita acceso al micrófono.
+El acceso al micrófono se considera un permiso delicado y usted tiene derecho a saber qué hace Rattlegram Radiograma con él:
 Lo que se graba con el micrófono sólo se usa para el decodificador COFDMTV y para el analizador de espectro, que muestra su contenido en frecuencias.
-Rattlegram Plus Plus usa una memoria temporal muy pequeña y volátil, y la sobrescribe constantemente con datos nuevos del micrófono.
+Rattlegram Radiograma usa una memoria temporal muy pequeña y volátil, y la sobrescribe constantemente con datos nuevos del micrófono.
 El mensaje de texto que resulta del decodificador COFDMTV es el único dato que se guarda de forma permanente en su teléfono.</string>
-	<string name="about">Acerca de Rattlegram Plus Plus</string>
+	<string name="about">Acerca de Rattlegram Radiograma</string>
 	<string name="about_text">Rattlegram Radiograma %1$s
 \nhttps://github.com/Xpktro/rattlegram-radiograma
 \n\nInformar de un problema o sugerir una función:\nhttps://github.com/Xpktro/rattlegram-radiograma/issues
@@ -122,7 +122,7 @@ El mensaje de texto que resulta del decodificador COFDMTV es el único dato que 
 \n\nen Rattlegram Plus de BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
 \n\ny en Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram
 \n\nLea el descargo de responsabilidad (DISCLAIMER) al final de esta página.
-\n\nRattlegram Plus Plus transmite mensajes de texto cortos como audio codificado en COFDMTV y se basa en software de código abierto:
+\n\nRattlegram Radiograma transmite mensajes de texto cortos como audio codificado en COFDMTV y se basa en software de código abierto:
 \n\nImplementación y especificación del módem OFDM:\nhttps://github.com/aicodix/modem\nBSD Zero Clause License
 \n\nDecodificación polar por listas y por estadísticas ordenadas:\nhttps://github.com/aicodix/code\nBSD Zero Clause License
 \n\nProcesamiento digital de señales:\nhttps://github.com/aicodix/dsp\nBSD Zero Clause License
@@ -260,15 +260,15 @@ El mensaje de texto que resulta del decodificador COFDMTV es el único dato que 
 	<string name="call_sign_hidden_note">🔒 Indicativo oculto (se envía como ANONYMOUS)</string>
 	<string name="received_hidden">Recibido 🔒 (indicativo oculto)</string>
 	<string name="app_lock">Bloquear la aplicación al abrir</string>
-	<string name="app_lock_title">Desbloquear Rattlegram++</string>
+	<string name="app_lock_title">Desbloquear Rattlegram Radiograma</string>
 	<string name="app_lock_subtitle">Use su huella, su rostro o el bloqueo de pantalla</string>
-	<string name="app_locked">Rattlegram++ está bloqueado</string>
+	<string name="app_locked">Rattlegram Radiograma está bloqueado</string>
 	<string name="unlock">Desbloquear</string>
 	<string name="app_lock_needs_screen_lock">Ponga primero un bloqueo de pantalla (PIN, patrón o contraseña) en este teléfono.</string>
 	<string name="app_lock_enabled">El bloqueo está activado. Las capturas de pantalla y la vista previa en aplicaciones recientes quedan bloqueadas.</string>
 	<string name="app_lock_no_screen_lock">El bloqueo está activado, pero este teléfono no tiene bloqueo de pantalla, así que no se pudo bloquear la aplicación.</string>
 	<string name="wipe_all_data">Borrar todos los datos</string>
-	<string name="wipe_all_data_prompt">Borra para siempre todo lo que Rattlegram++ guardó en este teléfono: todos los mensajes, imágenes y ubicaciones, la contraseña (escrita y guardada), su indicativo, los contactos y todos los ajustes. La aplicación se cerrará. No se puede deshacer.</string>
+	<string name="wipe_all_data_prompt">Borra para siempre todo lo que Rattlegram Radiograma guardó en este teléfono: todos los mensajes, imágenes y ubicaciones, la contraseña (escrita y guardada), su indicativo, los contactos y todos los ajustes. La aplicación se cerrará. No se puede deshacer.</string>
 	<string name="wipe">Borrar todo</string>
 	<plurals name="messages_unlocked">
 		<item quantity="one">%d mensaje cifrado desbloqueado</item>
@@ -475,7 +475,7 @@ El mensaje de texto que resulta del decodificador COFDMTV es el único dato que 
 	<string name="background_channel">Escucha en segundo plano</string>
 	<string name="background_channel_description">Se muestra mientras la aplicación sigue escuchando en segundo plano</string>
 	<string name="background_notification_title">Escuchando en segundo plano</string>
-	<string name="background_notification_text">Rattlegram++ está recibiendo. Toque para abrir.</string>
+	<string name="background_notification_text">Rattlegram Radiograma está recibiendo. Toque para abrir.</string>
 	<string name="background_stop">Detener</string>
 	<!-- Input level meter -->
 	<string name="show_input_level">Mostrar nivel de entrada</string>

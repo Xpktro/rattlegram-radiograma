@@ -116,12 +116,12 @@
 \n\nWARNING:\nThe higher sampling rates (44.1 and 48 kHz) enable carrier frequencies above 16 kHz for ultrasonic transmissions. Prolonged exposure to high pitched sounds can damage your hearing, even if you can\'t hear them.
 	</string>
 	<string name="privacy_policy">Privacy Policy</string>
-	<string name="privacy_policy_text">To be able to decode COFDMTV encoded text messages, Rattlegram Plus Plus needs access to the microphone.
-Having access to the microphone is considered to be a sensitive permission and you have the right to know what Rattlegram Plus Plus does with that access:
+	<string name="privacy_policy_text">To be able to decode COFDMTV encoded text messages, Rattlegram Radiograma needs access to the microphone.
+Having access to the microphone is considered to be a sensitive permission and you have the right to know what Rattlegram Radiograma does with that access:
 The data recorded from the microphone is only used to feed the COFDMTV decoder and spectrum analyzer for the visualization of its frequency content.
-Rattlegram Plus Plus uses a very small temporary buffer in volatile memory and constantly overwrites that buffer with new data from the microphone.
+Rattlegram Radiograma uses a very small temporary buffer in volatile memory and constantly overwrites that buffer with new data from the microphone.
 The resulting text message from the COFDMTV decoder is the only data that gets stored in persistent storage on your device.</string>
-	<string name="about">About Rattlegram Plus Plus</string>
+	<string name="about">About Rattlegram Radiograma</string>
 	<string name="about_text">Rattlegram Radiograma %1$s
 \nhttps://github.com/Xpktro/rattlegram-radiograma
 \n\nReport a problem or suggest a feature:\nhttps://github.com/Xpktro/rattlegram-radiograma/issues
@@ -129,7 +129,7 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 \n\non Rattlegram Plus by BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
 \n\nand on Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram
 \n\nPlease read DISCLAIMER at the bottom of this page.
-\n\nRattlegram Plus Plus transmits short text messages as COFDMTV encoded audio and is based on open-source software:
+\n\nRattlegram Radiograma transmits short text messages as COFDMTV encoded audio and is based on open-source software:
 \n\nOFDM modem implementation and specification:\nhttps://github.com/aicodix/modem\nBSD Zero Clause License
 \n\nPolar list and ordered statistics decoding:\nhttps://github.com/aicodix/code\nBSD Zero Clause License
 \n\nDigital signal processing:\nhttps://github.com/aicodix/dsp\nBSD Zero Clause License
@@ -267,15 +267,15 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<string name="call_sign_hidden_note">🔒 Call sign hidden (sent as ANONYMOUS)</string>
 	<string name="received_hidden">Received 🔒 (call sign hidden)</string>
 	<string name="app_lock">Lock App on Open</string>
-	<string name="app_lock_title">Unlock Rattlegram++</string>
+	<string name="app_lock_title">Unlock Rattlegram Radiograma</string>
 	<string name="app_lock_subtitle">Use your fingerprint, face or screen lock</string>
-	<string name="app_locked">Rattlegram++ is locked</string>
+	<string name="app_locked">Rattlegram Radiograma is locked</string>
 	<string name="unlock">Unlock</string>
 	<string name="app_lock_needs_screen_lock">Set a screen lock (PIN, pattern or password) on this phone first.</string>
 	<string name="app_lock_enabled">App lock is on. Screenshots and the Recent apps preview are blocked.</string>
 	<string name="app_lock_no_screen_lock">App lock is on, but this phone has no screen lock, so the app could not be locked.</string>
 	<string name="wipe_all_data">Wipe All Data</string>
-	<string name="wipe_all_data_prompt">Permanently erase everything Rattlegram++ has stored on this phone: all messages, pictures and locations, the password (typed and saved), your call sign, contacts and all settings. The app will close. This cannot be undone.</string>
+	<string name="wipe_all_data_prompt">Permanently erase everything Rattlegram Radiograma has stored on this phone: all messages, pictures and locations, the password (typed and saved), your call sign, contacts and all settings. The app will close. This cannot be undone.</string>
 	<string name="wipe">Wipe</string>
 	<plurals name="messages_unlocked">
 		<item quantity="one">%d encrypted message unlocked</item>
@@ -485,7 +485,7 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<string name="background_channel">Background listening</string>
 	<string name="background_channel_description">Shown while the app keeps listening in the background</string>
 	<string name="background_notification_title">Listening in the background</string>
-	<string name="background_notification_text">Rattlegram++ is receiving. Tap to open.</string>
+	<string name="background_notification_text">Rattlegram Radiograma is receiving. Tap to open.</string>
 	<string name="background_stop">Stop</string>
 	<!-- Input level meter -->
 	<string name="show_input_level">Show Input Level</string>

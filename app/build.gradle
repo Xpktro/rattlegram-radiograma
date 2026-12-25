@@ -14,8 +14,8 @@ android {
     ndkVersion "28.2.13676358"
 
     defaultConfig {
-        // Rattlegram Plus Plus: its own app ID so it installs alongside Rattlegram Plus
-        applicationId "com.doodlecomms.rattlegramplusplus"
+        // Rattlegram Radiograma: its own app ID so it installs alongside Rattlegram Plus Plus
+        applicationId "dev.moises.rattlegram.radiograma"
         minSdk 24        // Android 7.0 (API 24) minimum
         targetSdk 36
         versionCode 150

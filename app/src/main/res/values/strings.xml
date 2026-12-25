@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name" translatable="false">Rattlegram Plus Plus</string>
+	<string name="app_name" translatable="false">Rattlegram Radiograma</string>
 	<!-- Shorter name for the title bar, where the full name gets cut off -->
 	<string name="app_title" translatable="false">Rattlegram++</string>
 	<string name="decoder_settings">Decoder Settings</string>

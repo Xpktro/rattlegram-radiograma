@@ -1,0 +1,89 @@
+# Every push and pull request: unit tests.
+# A tag such as radiograma-v1.5.1: unit tests, then the signed release APK in a GitHub Release.
+#
+# Repository secrets for the release (Settings > Secrets and variables > Actions):
+#   RELEASE_KEYSTORE_BASE64   the signing key file (.jks), as base64
+#   RELEASE_STORE_PASSWORD    password of the file
+#   RELEASE_KEY_ALIAS         name of the key in the file
+#   RELEASE_KEY_PASSWORD      password of the key
+# Without them the release stops: nothing signed with a debug key is ever published.
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['radiograma-v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SDK_PACKAGES: platforms;android-36 ndk;28.2.13676358 cmake;3.22.1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install the Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install $SDK_PACKAGES > /dev/null
+      - name: Unit tests
+        run: ./gradlew --console=plain testReleaseUnitTest
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/radiograma-v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The repository secret RELEASE_$name is missing, so no APK is published."
+              exit 1
+            fi
+          done
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          # A backslash has a meaning of its own in a properties file
+          printf '%s\n' "storeFile=$RUNNER_TEMP/release.jks" "storePassword=$STORE_PASSWORD" \
+            "keyAlias=$KEY_ALIAS" "keyPassword=$KEY_PASSWORD" | sed 's/\\/\\\\/g' > keystore.properties
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install the Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install $SDK_PACKAGES > /dev/null
+      - name: Build the release APK
+        run: |
+          ./gradlew --console=plain assembleRelease
+          cp app/build/outputs/apk/release/RattlegramPlusPlus.apk RattlegramRadiograma.apk
+      - name: Check the signature
+        run: |
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          certs=$("$apksigner" verify --print-certs RattlegramRadiograma.apk)
+          echo "$certs"
+          if echo "$certs" | grep -q "CN=Android Debug"; then
+            echo "::error::The APK is signed with a debug key, so it is not published."
+            exit 1
+          fi
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" RattlegramRadiograma.apk --title "Rattlegram Radiograma ${GITHUB_REF_NAME#radiograma-}" --generate-notes
+      - name: Remove the signing key
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/release.jks"

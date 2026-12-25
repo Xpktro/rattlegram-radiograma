@@ -175,6 +175,17 @@
         </menu>
     </item>
 
+    <!-- Language of the app, whatever the phone's language is -->
+    <item android:title="@string/language">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/action_language_phone" android:title="@string/language_phone" />
+                <item android:id="@+id/action_language_en" android:title="@string/language_en" />
+                <item android:id="@+id/action_language_es" android:title="@string/language_es" />
+            </group>
+        </menu>
+    </item>
+
     <!-- Danger zone -->
     <item android:title="@string/danger_zone">
         <menu>

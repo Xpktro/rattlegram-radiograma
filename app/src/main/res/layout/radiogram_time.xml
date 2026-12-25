@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/radiogram_time_text"
+        style="@style/Radiogram.Value" />
+
+    <com.bi3bju.rattlegram_plus.ButtonRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <android.widget.Button
+            android:id="@+id/radiogram_time_now"
+            style="@style/Radiogram.Button.InRow.Quiet"
+            android:text="@string/radiogram_time_now" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_time_set"
+            style="@style/Radiogram.Button.InRow.Quiet"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/radiogram_time_set" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_time_clear"
+            style="@style/Radiogram.Button.InRow.Quiet"
+            android:text="@string/radiogram_time_clear" />
+    </com.bi3bju.rattlegram_plus.ButtonRow>
+</LinearLayout>

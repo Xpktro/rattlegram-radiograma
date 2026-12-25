@@ -247,6 +247,8 @@ public class MainActivity extends AppCompatActivity {
     private int carrierFrequency;
     private int recordCount;
     private short[] recordBuffer;
+    /** Samples of the next chunk already in recordBuffer. */
+    private int recordFill;
     private short[] outputBuffer;
     private Menu menu;
     private Handler handler;
@@ -396,10 +398,28 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void onPeriodicNotification(AudioRecord audioRecord) {
-            audioRecord.read(recordBuffer, 0, recordBuffer.length);
-            decodeAudio(recordBuffer, recordCount, recordChannel);
+            readRecording(audioRecord);
         }
     };
+
+    /**
+     * Decodes the recorded audio that is ready. It runs on the thread that draws the screen, so it never waits
+     * for more: waiting took up to 30 ms at a time and made scrolling jerky. An unfinished chunk is completed
+     * at the next notification.
+     */
+    private void readRecording(AudioRecord source) {
+        // Handling a message can stop the recording or replace it with one at other settings
+        while (source == audioRecord && source.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+            int n = source.read(recordBuffer, recordFill, recordBuffer.length - recordFill, AudioRecord.READ_NON_BLOCKING);
+            if (n <= 0)
+                return;
+            recordFill += n;
+            if (recordFill < recordBuffer.length)
+                return;
+            recordFill = 0;
+            decodeAudio(recordBuffer, recordCount, recordChannel);
+        }
+    }
 
     /** Feeds one chunk of received audio (microphone or Bluetooth radio) to the decoder and handles the result. */
     private void decodeAudio(short[] buffer, int count, int channel) {
@@ -485,8 +505,19 @@ public class MainActivity extends AppCompatActivity {
                                 handlePicturePart(sender, picturePart, received);
                         } else if (!handleAcknowledgment(sender, received)) {
                             boolean encrypted = plain != null || ReceiveFilter.looksEncrypted(received);
-                            if (filteredOut(sender, hidden != null ? hidden[0] : sender, encrypted, plain != null, received))
+                            String text = hidden != null ? hidden[1] : plain != null ? plain : received;
+                            RadiogramParts.Part radiogramPart = RadiogramParts.parse(text);
+                            // A radiogram takes care of repeated parts itself, so they are not filtered as duplicates
+                            if (filteredOut(sender, hidden != null ? hidden[0] : sender, encrypted, plain != null,
+                                    radiogramPart != null ? null : received))
                                 break;
+                            if (radiogramPart != null) {
+                                handleRadiogramPart(hidden != null ? hidden[0] : sender, text, radiogramPart,
+                                        getString(hidden != null ? R.string.received_hidden
+                                                : plain != null ? R.string.received_decrypted : R.string.received),
+                                        plain != null, null);
+                                break;
+                            }
                             if (hidden != null) {
                                 autoSaveContact(hidden[0]);
                                 notifyReceived(hidden[0], addMessage(hidden[0], getString(R.string.received_hidden), hidden[1]));
@@ -608,12 +639,15 @@ public class MainActivity extends AppCompatActivity {
             return;
         int nl = entry.indexOf('\n');
         String body = nl < 0 ? "" : entry.substring(nl + 1).trim();
-        boolean receivedPlain = entry.substring(0, Math.max(0, nl)).endsWith(" - " + getString(R.string.received) + ":");
+        boolean receivedPlain = isReceivedPlain(entry);
         // An encrypted message we have no (right) password for: never put the ciphertext in the shade
         if (receivedPlain && body.matches("[A-Za-z0-9+/]{36,}={0,2}"))
             body = getString(R.string.notify_locked);
         else if (pictureNameIn(body) != null)
             body = getString(R.string.notify_picture);
+        RadiogramItem radiogram = RadiogramItem.fromEntry(entry);
+        if (radiogram != null)
+            body = getString(R.string.radiogram_notify, Radiogram.fromToken(radiogram.number), radiogramScreens.status(entry, radiogram));
         notifier.notifyMessage(call, body, isAppLockEnabled());
     }
 
@@ -911,6 +945,96 @@ public class MainActivity extends AppCompatActivity {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
     }
 
+    /** The languages the app has texts in. */
+    private static final String[] LANGUAGES = {"en", "es"};
+    private final Map<Integer, List<String>> statusWords = new java.util.HashMap<>();
+
+    /** A status such as "Received" in every language: list entries keep the words they were stored with. */
+    private List<String> statusWords(int id) {
+        List<String> words = statusWords.get(id);
+        if (words == null) {
+            words = new ArrayList<>();
+            for (String language : LANGUAGES) {
+                android.content.res.Configuration c = new android.content.res.Configuration(getResources().getConfiguration());
+                c.setLocale(new Locale(language));
+                words.add(createConfigurationContext(c).getString(id));
+            }
+            statusWords.put(id, words);
+        }
+        return words;
+    }
+
+    /** The status in the title line of a list entry ("time - call sign - status:"). */
+    private static String statusOf(String entry) {
+        int nl = entry.indexOf('\n');
+        String title = nl < 0 ? entry : entry.substring(0, nl);
+        int dash = title.lastIndexOf(" - ");
+        String s = dash < 0 ? title : title.substring(dash + 3);
+        return s.endsWith(":") ? s.substring(0, s.length() - 1) : s;
+    }
+
+    private boolean statusStartsWith(String entry, int id) {
+        String s = statusOf(entry);
+        for (String word : statusWords(id))
+            if (s.startsWith(word))
+                return true;
+        return false;
+    }
+
+    private static final int[] STATUSES = {R.string.received, R.string.received_decrypted, R.string.received_hidden,
+            R.string.transmitted, R.string.transmitted_encrypted, R.string.repeated, R.string.sent_ping,
+            R.string.preamble_ping, R.string.preamble_nope, R.string.decoding_failed, R.string.ack_sent, R.string.ack_other};
+
+    /** If s is this text of the app in any language, the same in the language on screen; else null. */
+    private String reword(String s, int id) {
+        Pattern placeholder = Pattern.compile("%(\\d)\\$[sd]");
+        for (String words : statusWords(id)) {
+            Matcher m = Pattern.compile("\\Q" + placeholder.matcher(words).replaceAll("\\\\E(.+)\\\\Q") + "\\E").matcher(s);
+            if (m.matches()) {
+                String now = getString(id);
+                for (int i = 1; i <= m.groupCount(); ++i)
+                    now = now.replaceAll("%" + i + "\\$[sd]", Matcher.quoteReplacement(m.group(i)));
+                return now;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A list entry with the app's own words in the language on screen; it may have been stored in the other one.
+     * Only for showing it: the entry itself stays as it is, and so does the text of the message.
+     */
+    private String inLanguage(String entry) {
+        int nl = entry.indexOf('\n');
+        String title = nl < 0 ? entry : entry.substring(0, nl), rest = nl < 0 ? "" : entry.substring(nl);
+        String status = statusOf(entry);
+        for (int id : STATUSES) {
+            String now = reword(status, id);
+            if (now != null) {
+                int at = title.lastIndexOf(status);
+                title = title.substring(0, at) + now + title.substring(at + status.length());
+                break;
+            }
+        }
+        return title + (statusStartsWith(entry, R.string.transmitted) ? notesInLanguage(rest) : rest);
+    }
+
+    /** The acknowledgments at the end of a sent message, in the language on screen. */
+    private String notesInLanguage(String text) {
+        String[] lines = text.split("\n", -1);
+        for (int i = lines.length - 1; i >= 0 && lines[i].startsWith("✓ "); --i) {
+            String now = reword(lines[i], R.string.ack_received);
+            if (now != null)
+                lines[i] = now;
+        }
+        return android.text.TextUtils.join("\n", lines);
+    }
+
+    /** Received in the clear, or encrypted and not opened yet. */
+    private boolean isReceivedPlain(String entry) {
+        return statusWords(R.string.received).contains(statusOf(entry));
+    }
+
     private void addLine(String call, String info) {
         addString(getString(R.string.title_line, currentTime(), appendContactNote(call), info));
     }
@@ -963,9 +1087,55 @@ public class MainActivity extends AppCompatActivity {
             super(context, resource);
         }
 
+        @Override
+        public int getViewTypeCount() {
+            return 2;
+        }
+
+        /** Radiograms already read from their entries: the list asks for each one several times while scrolling. */
+        private final android.util.LruCache<String, RadiogramItem> radiograms = new android.util.LruCache<>(200);
+
+        private RadiogramItem radiogramAt(int position) {
+            String entry = getItem(position);
+            RadiogramItem it = radiograms.get(entry);
+            if (it == null) {
+                it = RadiogramItem.fromEntry(entry);
+                if (it != null)
+                    radiograms.put(entry, it);
+            }
+            return it;
+        }
+
+        @Override
+        public int getItemViewType(int position) {
+            return radiogramAt(position) != null ? 1 : 0;
+        }
+
+        /** A radiogram looks like a small paper form, on the side of whoever sent it. */
+        private View radiogramView(String item, RadiogramItem radiogram, View convertView, ViewGroup parent) {
+            View view = convertView != null ? convertView
+                    : getLayoutInflater().inflate(R.layout.radiogram_list_item, parent, false);
+            View paper = view.findViewById(R.id.radiogram_item_paper);
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) paper.getLayoutParams();
+            // Narrow enough to see at a glance which side it is on; very large text needs more of the width
+            float share = getResources().getConfiguration().fontScale > 1.3f ? 0.84f : 0.78f;
+            int indent = Math.round(getResources().getDisplayMetrics().widthPixels * (1 - share)) - view.getPaddingLeft() - view.getPaddingRight();
+            int start = radiogram.sent ? indent : 0;
+            if (convertView == null || params.getMarginStart() != start) {
+                params.setMarginStart(start);
+                params.setMarginEnd(indent - start);
+                paper.setLayoutParams(params);
+            }
+            radiogramScreens.fillPreview(view, item, radiogram);
+            return view;
+        }
+
         @NonNull
         @Override
         public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+            RadiogramItem radiogram = radiogramAt(position);
+            if (radiogram != null)
+                return radiogramView(getItem(position), radiogram, convertView, parent);
             FrameLayout layout;
             TextView textView;
             if (convertView == null) {
@@ -980,7 +1150,7 @@ public class MainActivity extends AppCompatActivity {
             String item = getItem(position);
             String pictureName = pictureNameIn(item);
             if (pictureName != null) {
-                textView.setText(item.replace(PICTURE_TOKEN + pictureName + "]", getString(R.string.picture_label)));
+                textView.setText(inLanguage(item).replace(PICTURE_TOKEN + pictureName + "]", getString(R.string.picture_label)));
                 Bitmap thumb = pictureThumbnail(pictureName);
                 if (thumb != null) {
                     BitmapDrawable d = new BitmapDrawable(getResources(), thumb);
@@ -990,7 +1160,7 @@ public class MainActivity extends AppCompatActivity {
                     textView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
                 }
             } else {
-                textView.setText(item);
+                textView.setText(inLanguage(item));
                 textView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
             }
 
@@ -1022,9 +1192,9 @@ public class MainActivity extends AppCompatActivity {
 
         private boolean isSentItem(String item) {
             if (item == null) return false;
-            return item.contains(getString(R.string.transmitted)) ||
-                   item.contains(getString(R.string.repeated)) ||
-                   item.contains(getString(R.string.sent_ping));
+            return statusStartsWith(item, R.string.transmitted) ||
+                   statusStartsWith(item, R.string.repeated) ||
+                   statusStartsWith(item, R.string.sent_ping);
         }
     }
 
@@ -1065,6 +1235,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (audioRecord != null) {
+            recordFill = 0;
             audioRecord.startRecording();
             if (audioRecord.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
                 audioRecord.read(recordBuffer, 0, recordBuffer.length);
@@ -1106,6 +1277,7 @@ public class MainActivity extends AppCompatActivity {
                     audioRecord = testAudioRecord;
                     recordCount = recordRate / 50;
                     recordBuffer = new short[recordCount * channelCount];
+                    recordFill = 0;
                     audioRecord.setRecordPositionUpdateListener(recordListener);
                     audioRecord.setPositionNotificationPeriod(recordCount);
                     if (restart)
@@ -1224,6 +1396,7 @@ public class MainActivity extends AppCompatActivity {
         state.putBoolean("deleteMessagesOnClose", deleteMessagesOnClose);
         state.putBoolean("hideCallSign", hideCallSign);
         state.putInt("ackMode", ackMode);
+        state.putBoolean("radiogramForm", radiogramScreens.isFormOpen());
         for (int i = 0; i < messages.getCount(); ++i)
             state.putString("m" + i, messages.getItem(i));
         super.onSaveInstanceState(state);
@@ -1254,6 +1427,9 @@ public class MainActivity extends AppCompatActivity {
         edit.putInt("ackMode", ackMode);
         for (int i = 0; i < messages.getCount(); ++i)
             edit.putString("m" + i, messages.getItem(i));
+        // The list can get shorter (parts joining their radiogram): leave no old entries behind
+        for (int i = messages.getCount(); i < 100; ++i)
+            edit.remove("m" + i);
         edit.apply();
     }
 
@@ -1485,7 +1661,10 @@ public class MainActivity extends AppCompatActivity {
         // ========== Message click listener: support opening maps for location messages ==========
         binding.messages.setOnItemClickListener((adapterView, view, i, l) -> {
             String item = messages.getItem(i);
-            if (item != null) {
+            RadiogramItem radiogram = RadiogramItem.fromEntry(item);
+            if (radiogram != null) {
+                radiogramScreens.show(item, radiogram);
+            } else if (item != null) {
                 String[] mesg = item.split("\n", 2);
                 if (mesg.length == 2) {
                     String content = mesg[1];
@@ -1513,7 +1692,10 @@ public class MainActivity extends AppCompatActivity {
 
         binding.messages.setOnItemLongClickListener((adapterView, view, i, l) -> {
             String item = messages.getItem(i);
-            if (item != null)
+            RadiogramItem radiogram = RadiogramItem.fromEntry(item);
+            if (radiogram != null)
+                radiogramScreens.show(item, radiogram);
+            else if (item != null)
                 confirmResend(item);
             return true;
         });
@@ -1561,6 +1743,10 @@ public class MainActivity extends AppCompatActivity {
         composeButton.setOnClickListener(v -> composeMessage(null));
 
         findViewById(R.id.quick_button).setOnClickListener(v -> showQuickMessages());
+
+        // The screen was rebuilt (dark mode, font size) while a radiogram was being written
+        if (state != null && state.getBoolean("radiogramForm"))
+            composeRadiogram();
     }
 
     private void handleInsets() {
@@ -1772,8 +1958,13 @@ public class MainActivity extends AppCompatActivity {
     private Runnable quickRepeat;
 
     private List<QuickMessage> quickMessages() {
-        if (quickMessages == null)
-            quickMessages = QuickMessage.fromJson(getPreferences(Context.MODE_PRIVATE).getString("quickMessages", null));
+        if (quickMessages == null) {
+            String saved = getPreferences(Context.MODE_PRIVATE).getString("quickMessages", null);
+            quickMessages = saved != null ? QuickMessage.fromJson(saved)
+                    : QuickMessage.defaults(getString(R.string.quick_default_copy), getString(R.string.quick_default_copy_text),
+                            getString(R.string.quick_default_on_my_way), getString(R.string.quick_default_my_location),
+                            getString(R.string.quick_default_need_help));
+        }
         return quickMessages;
     }
 
@@ -1995,7 +2186,7 @@ public class MainActivity extends AppCompatActivity {
 
     /** Transmits as soon as nothing else is being sent (an acknowledgment, a picture), then runs after. */
     private void sendWhenFree(String text, boolean encrypt, int attempts, Runnable after) {
-        if (isTransmitBusy() || pictureQueue != null) {
+        if (isTransmitBusy() || pictureQueue != null || radiogramSending != null) {
             if (attempts > 1) {
                 quickRepeat = () -> sendWhenFree(text, encrypt, attempts - 1, after);
                 handler.postDelayed(quickRepeat, 1500);
@@ -2338,7 +2529,25 @@ public class MainActivity extends AppCompatActivity {
         menu.findItem(R.id.action_background_listening).setChecked(isBackgroundListeningEnabled());
         menu.findItem(R.id.action_show_level).setChecked(showLevel);
         updateAckMenu();
+        updateLanguageMenu();
         return true;
+    }
+
+    private void updateLanguageMenu() {
+        Locale chosen = AppCompatDelegate.getApplicationLocales().get(0);
+        String language = chosen == null ? "" : chosen.getLanguage();
+        menu.findItem(language.equals("es") ? R.id.action_language_es
+                : language.equals("en") ? R.id.action_language_en : R.id.action_language_phone).setChecked(true);
+    }
+
+    /** Shows the app in this language, or in the phone's if empty. Android remembers it and rebuilds the screen. */
+    private void setLanguage(String language) {
+        // Rebuilding the screen would cut off what is on the air
+        if (isTransmitBusy() || pictureQueue != null || radiogramSending != null) {
+            Toast.makeText(this, R.string.quick_busy, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        AppCompatDelegate.setApplicationLocales(androidx.core.os.LocaleListCompat.forLanguageTags(language));
     }
 
     private void updateCallSignMenuItem() {
@@ -2686,6 +2895,18 @@ public class MainActivity extends AppCompatActivity {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
             return true;
         }
+        if (id == R.id.action_language_phone) {
+            setLanguage("");
+            return true;
+        }
+        if (id == R.id.action_language_en) {
+            setLanguage("en");
+            return true;
+        }
+        if (id == R.id.action_language_es) {
+            setLanguage("es");
+            return true;
+        }
         if (id == R.id.action_force_quit) {
             forcedQuit();
             return true;
@@ -2806,6 +3027,7 @@ public class MainActivity extends AppCompatActivity {
     private void wipeAllData() {
         wiping = true;
         pictureQueue = null;
+        radiogramSending = null;
         stopBeacon();
         handler.removeCallbacksAndMessages(null);
         stopListening();
@@ -3031,6 +3253,15 @@ public class MainActivity extends AppCompatActivity {
             dialog.dismiss();
             choosePictureSource();
         });
+        view.findViewById(R.id.radiogram_button).setOnClickListener(v -> {
+            if (temp == null)
+                draftText = edit.getText().toString();
+            dialog.dismiss();
+            // Encrypt was ticked for the message; it does not apply to radiograms
+            if (encryptCheck.isChecked() && encryptCheck.isEnabled())
+                Toast.makeText(this, R.string.radiogram_not_encrypted, Toast.LENGTH_LONG).show();
+            composeRadiogram();
+        });
 
         final TextWatcher textWatcher = new TextWatcher() {
             @Override
@@ -3252,6 +3483,391 @@ public class MainActivity extends AppCompatActivity {
         builder.show();
     }
 
+    // ========== Radiogram ==========
+    private static final String RADIOGRAM_DRAFT_KEY = "radiogramDraft";
+
+    /** The radiogram being transmitted: which of its parts are still to go out. */
+    private static final class RadiogramSending {
+        RadiogramItem item;
+        String entry, lastOnAir;
+        final java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
+        /** Part on the air now, or 0. */
+        int current;
+        boolean started;
+    }
+
+    private RadiogramSending radiogramSending;
+    /** Acknowledgments waiting for the sender to finish, by acknowledgment ID. */
+    private final java.util.HashMap<String, Runnable> radiogramAcks = new java.util.HashMap<>();
+    private byte[] fileToSave;
+
+    /** Before Android 10 an app cannot write to Downloads or Pictures by itself, so the user picks the place. */
+    private final ActivityResultLauncher<String> createPdf = createFile(false);
+    private final ActivityResultLauncher<String> createImage = createFile(true);
+
+    private ActivityResultLauncher<String> createFile(boolean image) {
+        return registerForActivityResult(new ActivityResultContracts.CreateDocument(fileType(image)), uri -> {
+            byte[] bytes = fileToSave;
+            fileToSave = null;
+            if (uri == null || bytes == null)
+                return;
+            try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
+                out.write(bytes);
+                offerFile(uri, image, getString(image ? R.string.radiogram_image_saved_chosen : R.string.radiogram_pdf_saved_chosen));
+            } catch (Exception e) {
+                Toast.makeText(this, image ? R.string.radiogram_image_failed : R.string.radiogram_pdf_failed, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private static String fileType(boolean image) {
+        return image ? "image/png" : "application/pdf";
+    }
+
+    private final RadiogramScreens radiogramScreens = new RadiogramScreens(this, new RadiogramScreens.Host() {
+        @Override
+        public int seconds(int parts) {
+            return Math.round(parts * SECONDS_PER_PICTURE_PART);
+        }
+
+        @Override
+        public boolean send(Radiogram r) {
+            List<String> parts = RadiogramParts.split(r, RadiogramParts.PLAIN_BYTES);
+            if (parts == null || !radiogramCanStart(false))
+                return false;
+            RadiogramItem item = RadiogramItem.outgoing(callSign.trim(), r, parts, false);
+            String entry = addMessage(callSign.trim(), getString(R.string.transmitted), item.toBody());
+            startRadiogram(entry, item, null);
+            return true;
+        }
+
+        @Override
+        public void keepDraft(Radiogram r) {
+            if (wiping)
+                return;
+            SharedPreferences.Editor edit = getPreferences(Context.MODE_PRIVATE).edit();
+            if (r == null)
+                edit.remove(RADIOGRAM_DRAFT_KEY);
+            else
+                edit.putString(RADIOGRAM_DRAFT_KEY, Radiogram.token(r.number) + "\n" + r.toText());
+            edit.apply();
+        }
+
+        @Override
+        public void sendAgain(String entry, List<Integer> parts) {
+            // The entry may have changed (progress, an acknowledgment) while its screen was open
+            String now = entry;
+            RadiogramItem item = RadiogramItem.fromEntry(entry);
+            for (int i = 0; i < messages.getCount(); ++i) {
+                RadiogramItem it = RadiogramItem.fromEntry(messages.getItem(i));
+                if (it != null && it.sent && it.parts.equals(item.parts)
+                        && messages.getItem(i).startsWith(entry.substring(0, entry.indexOf('\n') + 1))) {
+                    now = messages.getItem(i);
+                    item = it;
+                    break;
+                }
+            }
+            if (radiogramCanStart(item.encrypted))
+                startRadiogram(now, item, parts);
+        }
+
+        @Override
+        public String notes(String entry) {
+            return notesInLanguage(RadiogramItem.notesIn(entry));
+        }
+
+        @Override
+        public boolean isSending(String entry) {
+            return radiogramSending != null && radiogramSending.entry.equals(entry);
+        }
+
+        @Override
+        public void stopSending() {
+            // The part on the air plays to its end
+            stopRadiogram();
+        }
+
+        @Override
+        public void exportPdf(Radiogram r) {
+            choosePdf(r);
+        }
+
+        @Override
+        public void saveImage(Radiogram r, Bitmap image) {
+            java.io.ByteArrayOutputStream png = new java.io.ByteArrayOutputStream();
+            image.compress(Bitmap.CompressFormat.PNG, 100, png);
+            saveFile(r, png.toByteArray(), true);
+        }
+    });
+
+    private void composeRadiogram() {
+        String draft = getPreferences(Context.MODE_PRIVATE).getString(RADIOGRAM_DRAFT_KEY, null);
+        int nl = draft == null ? -1 : draft.indexOf('\n');
+        Radiogram start = nl < 0 ? null : Radiogram.parse(draft.substring(0, nl), draft.substring(nl + 1));
+        if (start == null) {
+            start = new Radiogram();
+            start.station = hasRealCallSign() ? callSign.trim() : "";
+            start.time = Radiogram.timeOf(java.util.Calendar.getInstance());
+        }
+        radiogramScreens.showForm(start);
+    }
+
+    private boolean radiogramCanStart(boolean encrypt) {
+        if (pictureQueue != null || radiogramSending != null || isTransmitBusy()) {
+            Toast.makeText(this, R.string.radiogram_busy, Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (encrypt && (password == null || password.isEmpty())) {
+            Toast.makeText(this, R.string.encryption_disabled_no_password, Toast.LENGTH_LONG).show();
+            return false;
+        }
+        return !rigBlocksTransmit();
+    }
+
+    /** Sends the given parts (1, 2, ...), or all of them if only is null. */
+    private void startRadiogram(String entry, RadiogramItem item, List<Integer> only) {
+        // Encryption settings may have changed since: cut it again if a part no longer fits in a message
+        int limit = item.encrypted ? RadiogramParts.ENCRYPTED_BYTES - encryptedOverhead() : RadiogramParts.PLAIN_BYTES;
+        for (String part : item.parts)
+            if (RadiogramParts.utf8(part) > limit) {
+                List<String> parts = RadiogramParts.split(item.radiogram(), limit);
+                if (parts == null)
+                    return;
+                item.replaceParts(parts);
+                only = null;
+                break;
+            }
+        RadiogramSending s = new RadiogramSending();
+        s.item = item;
+        s.entry = entry;
+        for (int i = 1; i <= item.total; ++i)
+            if (only == null || only.contains(i))
+                s.queue.add(i);
+        radiogramSending = s;
+        // Its card says it is being sent
+        messages.notifyDataSetChanged();
+        handler.post(radiogramSender);
+    }
+
+    /** Writes the state of a radiogram to its list entry, keeping the acknowledgments under it. */
+    private String updateRadiogram(String entry, RadiogramItem item) {
+        String notes = RadiogramItem.notesIn(entry);
+        return replaceBody(entry, notes.isEmpty() ? item.toBody() : item.toBody() + "\n" + notes);
+    }
+
+    private void stopRadiogram() {
+        radiogramSending = null;
+        messages.notifyDataSetChanged();
+    }
+
+    /** Sends the parts one after another, like pictureSender. */
+    private final Runnable radiogramSender = new Runnable() {
+        @Override
+        public void run() {
+            RadiogramSending s = radiogramSending;
+            if (s == null)
+                return;
+            if (isTransmitBusy()) {
+                pictureLastBusy = System.currentTimeMillis();
+                handler.postDelayed(this, 100);
+                return;
+            }
+            if (s.current > 0) {
+                s.item.gone[s.current - 1] = true;
+                s.current = 0;
+                s.entry = updateRadiogram(s.entry, s.item);
+            }
+            if (s.queue.isEmpty()) {
+                sentMessagesById.put(acknowledgmentId(s.item.ackSource()), s.entry);
+                // A station without radiograms acknowledges single messages: the whole only if it is just one
+                if (s.item.total == 1)
+                    sentMessagesById.put(acknowledgmentId(s.lastOnAir), s.entry);
+                stopRadiogram();
+                startListening();
+                return;
+            }
+            long wait = pictureLastBusy + (isRadioConnected() ? PICTURE_PART_GAP_RADIO_MS : PICTURE_PART_GAP_SPEAKER_MS)
+                    - System.currentTimeMillis();
+            if (s.started && wait > 0) {
+                handler.postDelayed(this, wait);
+                return;
+            }
+            if (rigBlocksTransmit()) {
+                stopRadiogram();
+                startListening();
+                return;
+            }
+            int index = s.queue.remove();
+            boolean hidden = s.item.encrypted && hidingCallSign();
+            // Encrypted only now, so replay protection sees the time it really goes out
+            String text = s.item.encrypted ? encryptForAir(s.item.parts.get(index - 1), hidden) : s.item.parts.get(index - 1);
+            if (text == null || RadiogramParts.utf8(text) > payload.length) {
+                Toast.makeText(MainActivity.this, R.string.encryption_failed, Toast.LENGTH_LONG).show();
+                stopRadiogram();
+                startListening();
+                return;
+            }
+            s.started = true;
+            s.current = index;
+            s.lastOnAir = text;
+            sendOnAir(text, hidden);
+            pictureLastBusy = System.currentTimeMillis();
+            handler.postDelayed(this, 1000);
+        }
+    };
+
+    /**
+     * Adds a received part to its radiogram in the list, or starts a new one. unlocked is the list entry of a
+     * part that could only be decrypted now, which this replaces; null for one that has just arrived.
+     */
+    private void handleRadiogramPart(String station, String raw, RadiogramParts.Part part, String info, boolean encrypted, String unlocked) {
+        autoSaveContact(station);
+        String open = null, have = null;
+        for (int i = messages.getCount() - 1; i >= 0 && open == null; --i) {
+            RadiogramItem it = RadiogramItem.fromEntry(messages.getItem(i));
+            if (it == null)
+                continue;
+            if (it.waitsFor(station, part, encrypted))
+                open = messages.getItem(i);
+            else if (have == null && it.alreadyHas(station, part, encrypted, raw))
+                have = messages.getItem(i);
+        }
+        if (open == null && have != null) {
+            if (unlocked != null) {
+                messages.remove(unlocked);
+                storeSettings();
+                return;
+            }
+            setStatus(getString(R.string.radiogram_already_received, Radiogram.fromToken(part.number)), true);
+            // Sent again, perhaps because our acknowledgment was not heard
+            scheduleRadiogramAck(RadiogramItem.fromEntry(have), part.index);
+            return;
+        }
+        String entry;
+        RadiogramItem item;
+        if (open != null) {
+            item = RadiogramItem.fromEntry(open);
+            item.add(raw);
+            entry = updateRadiogram(open, item);
+            if (unlocked != null)
+                messages.remove(unlocked);
+        } else {
+            item = RadiogramItem.incoming(station, part, encrypted);
+            item.add(raw);
+            if (unlocked != null) {
+                // Takes the place, and keeps the time, of the message that could not be read
+                entry = replaceBody(replaceTitle(unlocked, station, info), item.toBody());
+            } else {
+                entry = getString(R.string.title_message, currentTime(), appendContactNote(station), info, item.toBody());
+                addString(entry);
+            }
+        }
+        if (unlocked != null) {
+            storeSettings();
+            return;
+        }
+        if (open == null || item.complete)
+            notifyReceived(station, entry);
+        if (item.complete)
+            scheduleRadiogramAck(item, part.index);
+    }
+
+    /**
+     * One acknowledgment for the whole radiogram, once the sender should have finished its remaining parts.
+     * It is not addressed to a call sign in a way the app can tell, so only "All messages" acknowledges it.
+     */
+    private void scheduleRadiogramAck(RadiogramItem item, int lastIndex) {
+        if (ackMode != ACK_ALL || !hasRealCallSign())
+            return;
+        String id = acknowledgmentId(item.ackSource());
+        Runnable waiting = radiogramAcks.remove(id);
+        if (waiting != null)
+            handler.removeCallbacks(waiting);
+        long delay = (long) ((item.total - lastIndex) * SECONDS_PER_PICTURE_PART * 1000) + 1500 + new java.util.Random().nextInt(4500);
+        Runnable ack = () -> {
+            radiogramAcks.remove(id);
+            sendAcknowledgment("ACK " + id, 3);
+        };
+        radiogramAcks.put(id, ack);
+        handler.postDelayed(ack, delay);
+    }
+
+    /** Asks whether the PDF is one A5 sheet or an A4 page with two radiograms, then saves it. */
+    private void choosePdf(Radiogram r) {
+        List<String> names = new ArrayList<>();
+        List<List<Radiogram>> choices = new ArrayList<>();
+        names.add(getString(R.string.radiogram_pdf_one));
+        choices.add(java.util.Collections.singletonList(r));
+        names.add(getString(R.string.radiogram_pdf_copies));
+        choices.add(Arrays.asList(r, r));
+        for (int i = messages.getCount() - 1; i >= 0; --i) {
+            RadiogramItem it = RadiogramItem.fromEntry(messages.getItem(i));
+            Radiogram other = it == null ? null : it.radiogram();
+            if (other == null || other.number.equals(r.number) && other.toText().equals(r.toText()))
+                continue;
+            names.add(getString(R.string.radiogram_pdf_with, other.number, other.station));
+            choices.add(Arrays.asList(r, other));
+        }
+        new AlertDialog.Builder(this, R.style.Theme_AlertDialog)
+                .setTitle(R.string.radiogram_pdf)
+                .setItems(names.toArray(new String[0]), (d, which) -> savePdf(choices.get(which)))
+                .setNegativeButton(R.string.radiogram_back, null)
+                .show();
+    }
+
+    private void savePdf(List<Radiogram> radiograms) {
+        try {
+            saveFile(radiograms.get(0), RadiogramSheet.pdf(this, radiograms), false);
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.radiogram_pdf_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Saves the PDF in Downloads or the image in the gallery, named after the radiogram. */
+    private void saveFile(Radiogram r, byte[] bytes, boolean image) {
+        String name = getString(R.string.radiogram_title) + "-" + r.number.replaceAll("[^\\p{L}\\p{N}]+", "-")
+                + "-" + Radiogram.timeOf(java.util.Calendar.getInstance()) + (image ? ".png" : ".pdf");
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            fileToSave = bytes;
+            (image ? createImage : createPdf).launch(name);
+            return;
+        }
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+        values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, fileType(image));
+        if (image)
+            values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Rattlegram++");
+        Uri uri = null;
+        try {
+            uri = getContentResolver().insert(image ? android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+                    : android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
+                out.write(bytes);
+            }
+            offerFile(uri, image, getString(image ? R.string.radiogram_image_saved : R.string.radiogram_pdf_saved, name));
+        } catch (Exception e) {
+            // Leave no empty file behind
+            if (uri != null)
+                getContentResolver().delete(uri, null, null);
+            Toast.makeText(this, image ? R.string.radiogram_image_failed : R.string.radiogram_pdf_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void offerFile(Uri uri, boolean image, String message) {
+        new AlertDialog.Builder(this, R.style.Theme_AlertDialog)
+                .setMessage(message)
+                .setPositiveButton(R.string.radiogram_pdf_open, (d, w) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri, fileType(image))
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+                    } catch (ActivityNotFoundException e) {
+                        Toast.makeText(this, image ? R.string.radiogram_image_no_app : R.string.radiogram_pdf_no_app, Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton(R.string.radiogram_close, null)
+                .show();
+    }
+
     // ========== Bluetooth radio ==========
 
     private boolean isRadioConnected() {
@@ -3388,6 +4004,7 @@ public class MainActivity extends AppCompatActivity {
         } catch (IllegalStateException ignored) {
         }
         pictureQueue = null;
+        stopRadiogram();
         if (message != null)
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
         startListening();
@@ -4054,7 +4671,7 @@ public class MainActivity extends AppCompatActivity {
     private void sendPicture(byte[] image, boolean encrypt, boolean robust) {
         if (image == null)
             return;
-        if (pictureQueue != null || isTransmitBusy()) {
+        if (pictureQueue != null || radiogramSending != null || isTransmitBusy()) {
             Toast.makeText(this, R.string.picture_busy, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -4261,11 +4878,10 @@ public class MainActivity extends AppCompatActivity {
     private void unlockStoredMessages() {
         if (password == null || password.isEmpty())
             return;
-        String receivedTitle = " - " + getString(R.string.received) + ":";
         int unlocked = 0, rejected = 0;
         for (String entry : new ArrayList<>(Arrays.asList(storedEntries()))) {
             int nl = entry.indexOf('\n');
-            if (nl < 0 || !entry.substring(0, nl).endsWith(receivedTitle))
+            if (nl < 0 || !isReceivedPlain(entry))
                 continue;
             String body = entry.substring(nl + 1).trim();
             String plain = CryptoUtils.decrypt(body, password);
@@ -4290,6 +4906,16 @@ public class MainActivity extends AppCompatActivity {
                     messages.insert(getString(R.string.title_line, time, appendContactNote(call), getString(R.string.ack_other)), position);
                 }
                 storeSettings();
+                continue;
+            }
+            String text = hidden != null ? hidden[1] : plain;
+            RadiogramParts.Part radiogramPart = RadiogramParts.parse(text);
+            if (radiogramPart != null) {
+                // A radiogram part that arrived before the password joins its radiogram
+                String call = hidden != null ? hidden[0] : parseCallAndNote(entry.substring(0, nl))[0];
+                handleRadiogramPart(call, text, radiogramPart,
+                        getString(hidden != null ? R.string.received_hidden : R.string.received_decrypted), true, entry);
+                ++unlocked;
                 continue;
             }
             if (hidden != null) {
@@ -4483,7 +5109,7 @@ public class MainActivity extends AppCompatActivity {
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         int width = getResources().getDisplayMetrics().widthPixels;
         image.setImageBitmap(Bitmap.createScaledBitmap(bitmap, width, Math.max(1, width * bitmap.getHeight() / bitmap.getWidth()), true));
-        boolean sent = item.contains(getString(R.string.transmitted));
+        boolean sent = statusStartsWith(item, R.string.transmitted);
         AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.Theme_AlertDialog)
                 .setView(image)
                 .setNegativeButton(R.string.close, null);
@@ -4494,7 +5120,7 @@ public class MainActivity extends AppCompatActivity {
         String packets = sent ? PictureUtil.readText(this, name + ".pkt") : null;
         if (packets != null)
             builder.setNeutralButton(R.string.picture_send_again, (d, w) -> {
-                if (pictureQueue != null || isTransmitBusy()) {
+                if (pictureQueue != null || radiogramSending != null || isTransmitBusy()) {
                     Toast.makeText(this, R.string.picture_busy, Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -4538,7 +5164,10 @@ public class MainActivity extends AppCompatActivity {
         String updated = entry + "\n" + getString(R.string.ack_received, sender, time);
         messages.remove(entry);
         messages.insert(updated, position);
-        sentMessagesById.put(id, updated);
+        // A radiogram in one part can be acknowledged under two IDs
+        for (Map.Entry<String, String> e : sentMessagesById.entrySet())
+            if (e.getValue().equals(entry))
+                e.setValue(updated);
         storeSettings();
         return true;
     }
@@ -4571,7 +5200,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void sendAcknowledgment(String reply, int attemptsLeft) {
-        if (isTransmitBusy() || pictureQueue != null) {
+        if (isTransmitBusy() || pictureQueue != null || radiogramSending != null) {
             if (attemptsLeft > 1)
                 handler.postDelayed(() -> sendAcknowledgment(reply, attemptsLeft - 1), 1500);
             return;
@@ -4623,6 +5252,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void transmitMessage(String message, boolean encrypt, boolean isAcknowledgment) {
+        if (radiogramSending != null) {
+            // Nothing may cut into a radiogram; a beacon ping is just left out
+            if (!message.isEmpty())
+                Toast.makeText(this, R.string.radiogram_busy, Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (isRadioConnected() && radioLink.isTransmitting()) {
             Toast.makeText(this, R.string.radio_busy, Toast.LENGTH_SHORT).show();
             return;
@@ -4637,13 +5272,7 @@ public class MainActivity extends AppCompatActivity {
         String finalMessage = message;
         boolean hidden = encrypt && message.length() > 0 && hidingCallSign();
         if (encrypt) {
-            String inner = hidden ? HiddenCall.wrap(callSign.trim(), message) : message;
-            // The time stamp goes first, so receivers can check it before anything else
-            if (replayGuard.enabled)
-                inner = ReplayGuard.stamp(inner, System.currentTimeMillis());
-            String encrypted = CryptoUtils.encrypt(inner, password);
-            if (encrypted != null && replayGuard.enabled)
-                replayGuard.rememberSent(encrypted, System.currentTimeMillis());
+            String encrypted = encryptForAir(message, hidden);
             if (encrypted == null) {
                 Toast.makeText(this, R.string.encryption_failed, Toast.LENGTH_SHORT).show();
                 return;
@@ -4687,6 +5316,18 @@ public class MainActivity extends AppCompatActivity {
             };
             beaconHandler.postDelayed(beaconRunnable, BEACON_INTERVAL);
         }
+    }
+
+    /** Encrypts text the way every encrypted message is sent: hidden call sign and time stamp inside. Null if it fails. */
+    private String encryptForAir(String message, boolean hidden) {
+        String inner = hidden ? HiddenCall.wrap(callSign.trim(), message) : message;
+        // The time stamp goes first, so receivers can check it before anything else
+        if (replayGuard.enabled)
+            inner = ReplayGuard.stamp(inner, System.currentTimeMillis());
+        String encrypted = CryptoUtils.encrypt(inner, password);
+        if (encrypted != null && replayGuard.enabled)
+            replayGuard.rememberSent(encrypted, System.currentTimeMillis());
+        return encrypted;
     }
 
     /** Transmits text as one Rattlegram message (speaker or Bluetooth radio), without touching the message list. */
@@ -5131,6 +5772,7 @@ public class MainActivity extends AppCompatActivity {
         if (!isBackgroundListeningEnabled())
             stopListening();
         storeSettings();
+        radiogramScreens.keepOpenForm();
         if (rig != null)
             rig.setPolling(false);
         super.onPause();
@@ -5151,6 +5793,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         ListenService.onStopRequested = null;
+        radiogramScreens.closeForm();
         ListenService.stop(this);
         // isFinishing() is false for a screen rotation, so only a real close wipes the messages
         if (isFinishing() && deleteMessagesOnClose)

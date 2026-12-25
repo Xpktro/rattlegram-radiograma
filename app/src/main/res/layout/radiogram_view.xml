@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/radiogram_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp" />
+    </ScrollView>
+
+    <!-- Always in view, under the text -->
+    <LinearLayout
+        android:id="@+id/radiogram_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:alpha="0.4"
+            android:background="@color/gray" />
+
+        <com.bi3bju.rattlegram_plus.ButtonRow
+            android:id="@+id/radiogram_files"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+            <android.widget.Button
+                android:id="@+id/radiogram_view_image"
+                style="@style/Radiogram.Button.InRow"
+                android:layout_marginEnd="8dp"
+                android:text="@string/radiogram_view_image" />
+
+            <android.widget.Button
+                android:id="@+id/radiogram_view_pdf"
+                style="@style/Radiogram.Button.InRow"
+                android:text="@string/radiogram_view_pdf" />
+        </com.bi3bju.rattlegram_plus.ButtonRow>
+
+        <com.bi3bju.rattlegram_plus.ButtonRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="8dp">
+
+            <!-- Send again or stop sending; only for radiograms sent from here -->
+            <android.widget.Button
+                android:id="@+id/radiogram_view_send"
+                style="@style/Radiogram.Button.InRow.Quiet"
+                android:layout_marginEnd="8dp"
+                android:visibility="gone" />
+
+            <android.widget.Button
+                android:id="@+id/radiogram_close"
+                style="@style/Radiogram.Button.InRow.Quiet"
+                android:text="@string/radiogram_close" />
+        </com.bi3bju.rattlegram_plus.ButtonRow>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as in values, on Android's dark dialog theme -->
+    <style name="Theme.Radiogram.Picker" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/radiogram_button</item>
+        <item name="android:timePickerStyle">@style/Radiogram.TimePicker</item>
+    </style>
+</resources>

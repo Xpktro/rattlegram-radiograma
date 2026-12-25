@@ -1,5 +1,9 @@
 package com.bi3bju.rattlegram_plus;
 
+import android.content.Context;
+
+import androidx.core.content.ContextCompat;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -53,9 +57,25 @@ final class HamlibRig implements RigBackend {
     private static final int PTT_CHECKS = 5;
     private static final long PTT_CHECK_INTERVAL_MS = 50;
 
+    private final Context context;
     private long handle;
     /** The open model can report whether it is transmitting, so every PTT change is checked. */
     private boolean verifyPtt;
+
+    HamlibRig(Context context) {
+        this.context = context;
+    }
+
+    /** In the language chosen in the app. */
+    private String text(int id, Object... args) {
+        return ContextCompat.getContextForLanguage(context).getString(id, args);
+    }
+
+    /** What a Hamlib error code means: translated if the language has it, else Hamlib's own English text. */
+    private String errorText(int rc) {
+        String[] texts = ContextCompat.getContextForLanguage(context).getResources().getStringArray(R.array.rig_errors);
+        return rc < 0 && -rc < texts.length ? texts[-rc] : nativeErrorText(rc);
+    }
 
     /** Loads Hamlib and the bridge once; false (see {@link #loadError()}) if this phone cannot run them. */
     static synchronized boolean load() {
@@ -112,13 +132,13 @@ final class HamlibRig implements RigBackend {
         close();
         ModelInfo info = modelInfo(settings.model);
         if (info == null)
-            throw new RigException("Hamlib does not know rig model " + settings.model);
+            throw new RigException(text(R.string.rig_error_model, settings.model));
         String[] parities = {"None", "Odd", "Even", "Mark", "Space"};
         String parity = info.parity >= 0 && info.parity < parities.length ? parities[info.parity] : "None";
         long[] h = new long[1];
         int rc = nativeOpen(settings.model, serialPath, settings.baudRate, info.dataBits, info.stopBits, parity, h);
         if (rc != 0 || h[0] == 0)
-            throw new RigException(nativeErrorText(rc));
+            throw new RigException(errorText(rc));
         handle = h[0];
         verifyPtt = info.canGetPtt;
     }
@@ -141,7 +161,7 @@ final class HamlibRig implements RigBackend {
         check();
         double hz = nativeGetFreq(handle);
         if (hz < 0)
-            throw new RigException(nativeErrorText((int) hz));
+            throw new RigException(errorText((int) hz));
         return hz;
     }
 
@@ -150,7 +170,7 @@ final class HamlibRig implements RigBackend {
         check();
         int rc = nativeSetFreq(handle, hz);
         if (rc != 0)
-            throw new RigException(nativeErrorText(rc));
+            throw new RigException(errorText(rc));
     }
 
     @Override
@@ -159,7 +179,7 @@ final class HamlibRig implements RigBackend {
         long[] mode = new long[2];
         int rc = nativeGetMode(handle, mode);
         if (rc != 0)
-            throw new RigException(nativeErrorText(rc));
+            throw new RigException(errorText(rc));
         return mode;
     }
 
@@ -168,7 +188,7 @@ final class HamlibRig implements RigBackend {
         check();
         int rc = nativeSetMode(handle, mode, width);
         if (rc != 0)
-            throw new RigException(nativeErrorText(rc));
+            throw new RigException(errorText(rc));
     }
 
     /**
@@ -180,7 +200,7 @@ final class HamlibRig implements RigBackend {
         check();
         int rc = nativeSetPtt(handle, on);
         if (rc != 0)
-            throw new RigException(nativeErrorText(rc));
+            throw new RigException(errorText(rc));
         if (!verifyPtt)
             return;
         // A radio may take a few tens of milliseconds to switch over
@@ -188,24 +208,24 @@ final class HamlibRig implements RigBackend {
             int state = nativeGetPtt(handle);
             if (state < 0) {
                 // The model can report PTT but this radio did not answer: do not trust the command either
-                throw new RigException(nativeErrorText(state));
+                throw new RigException(errorText(state));
             }
             if ((state != 0) == on)
                 return;
             if (attempt == PTT_CHECKS - 1)
-                throw new RigException(on ? "the radio did not start transmitting" : "the radio is still transmitting");
+                throw new RigException(text(on ? R.string.rig_error_not_keyed : R.string.rig_error_still_keyed));
             try {
                 Thread.sleep(PTT_CHECK_INTERVAL_MS);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                throw new RigException("interrupted");
+                throw new RigException(text(R.string.rig_error_interrupted));
             }
         }
     }
 
     private void check() throws RigException {
         if (handle == 0)
-            throw new RigException("Radio not connected");
+            throw new RigException(text(R.string.rig_not_connected));
     }
 
     private static native void nativeListModels(List<String> out);

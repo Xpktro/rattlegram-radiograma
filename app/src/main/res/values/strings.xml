@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name">Rattlegram Plus Plus</string>
+	<string name="app_name" translatable="false">Rattlegram Plus Plus</string>
 	<!-- Shorter name for the title bar, where the full name gets cut off -->
-	<string name="app_title">Rattlegram++</string>
+	<string name="app_title" translatable="false">Rattlegram++</string>
 	<string name="decoder_settings">Decoder Settings</string>
 	<string name="encoder_settings">Encoder Settings</string>
 	<string name="delete">Delete</string>
 	<string name="delete_messages">Delete Messages</string>
 	<string name="danger_zone">Danger Zone</string>
 	<string name="sample_rate">Sample Rate</string>
-	<string name="rate_8000">8 kHz</string>
-	<string name="rate_16000">16 kHz</string>
-	<string name="rate_32000">32 kHz</string>
-	<string name="rate_44100">44.1 kHz</string>
-	<string name="rate_48000">48 kHz</string>
+	<string name="rate_8000" translatable="false">8 kHz</string>
+	<string name="rate_16000" translatable="false">16 kHz</string>
+	<string name="rate_32000" translatable="false">32 kHz</string>
+	<string name="rate_44100" translatable="false">44.1 kHz</string>
+	<string name="rate_48000" translatable="false">48 kHz</string>
 	<string name="channel_select">Channel Select</string>
 	<string name="channel_default">Default</string>
 	<string name="channel_first">First</string>
@@ -46,6 +46,11 @@
 	<string name="night_mode">Night Mode</string>
 	<string name="enable">Enable</string>
 	<string name="disable">Disable</string>
+	<!-- Named in both languages, to be found by someone who cannot read the current one -->
+	<string name="language">Language (Idioma)</string>
+	<string name="language_phone">Same as the phone</string>
+	<string name="language_en" translatable="false">English</string>
+	<string name="language_es" translatable="false">Español</string>
 	<string name="force_quit">Force Quit</string>
 	<string name="enable_ultrasonic">Enable Ultrasonic</string>
 	<string name="quit">Quit</string>
@@ -72,8 +77,8 @@
 	<string name="spectrum_analyzer">Spectrum Analyzer</string>
 	<string name="spectrum_description">Spectrum of audio signal</string>
 	<string name="spectrogram_description">Spectrogram of audio signal</string>
-	<string name="title_line">%1$s - %2$s - %3$s</string>
-	<string name="title_message">%1$s - %2$s - %3$s:\n%4$s</string>
+	<string name="title_line" translatable="false">%1$s - %2$s - %3$s</string>
+	<string name="title_message" translatable="false">%1$s - %2$s - %3$s:\n%4$s</string>
 	<string name="from_status">From %1$s - Mode %2$d - CFO %3$.2f Hz</string>
 	<plurals name="strong_bytes_left">
 		<item quantity="one">Strong mode (19): %d byte left</item>
@@ -164,8 +169,8 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 
 	<!-- ========== Location ========== -->
 	<string name="location_button">Send Location</string>
-	<string name="location_prefix">📍[geo:</string>
-	<string name="location_format">📍[geo:%.6f,%.6f]</string>
+	<string name="location_prefix" translatable="false">📍[geo:</string>
+	<string name="location_format" translatable="false">📍[geo:%.6f,%.6f]</string>
 	<string name="open_map">Open Map</string>
 	<string name="location_acquired">Location acquired</string>
 	<string name="location_failed">Failed to get location. Please check GPS or network.</string>
@@ -299,7 +304,7 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<string name="salute_bytes_over">%1$d bytes too long. Shorten some fields.</string>
 	<string name="salute_bytes_over_encrypted">%1$d bytes too long for an encrypted message. Shorten some fields.</string>
 	<string name="salute_mgrs_unavailable">MGRS is not available at this latitude; using lat/long</string>
-	<string-array name="salute_location_formats">
+	<string-array name="salute_location_formats" translatable="false">
 		<item>Lat/Long</item>
 		<item>Maidenhead</item>
 		<item>MGRS</item>
@@ -418,6 +423,11 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<string name="quick_stop_repeats">Stop repeating</string>
 	<string name="quick_repeats_stopped">Repeats stopped</string>
 	<string name="quick_busy">Still transmitting; try again in a moment</string>
+	<string name="quick_default_copy">Copy</string>
+	<string name="quick_default_copy_text">Copy, thanks</string>
+	<string name="quick_default_on_my_way">On my way</string>
+	<string name="quick_default_my_location">My location</string>
+	<string name="quick_default_need_help">Need help</string>
 	<!-- Replay protection -->
 	<string name="replay_protection">Replay Protection</string>
 	<string name="replay_explanation">Someone who records one of your encrypted messages cannot read it, but could play the recording again later, for example to repeat an old \"come to the north gate\". With replay protection on, every encrypted message you send carries the time it was sent, hidden inside the encryption. Encrypted messages are then only accepted if they were sent recently, and each one only once.</string>
@@ -479,10 +489,17 @@ The resulting text message from the COFDMTV decoder is the only data that gets s
 	<!-- Input level meter -->
 	<string name="show_input_level">Show Input Level</string>
 	<string name="input_level">Input level</string>
-	<string name="level_format">%1$d dB · %2$s</string>
+	<string name="level_format" translatable="false">%1$d dB · %2$s</string>
 	<string name="level_silent">Nothing coming in</string>
 	<string name="level_low">Low</string>
 	<string name="level_good">Good</string>
 	<string name="level_loud">Loud</string>
 	<string name="level_clipping">Too loud (clipping)</string>
+	<!-- Radio errors, shown inside other messages -->
+	<string name="rig_error_model">Hamlib does not know rig model %1$d</string>
+	<string name="rig_error_not_keyed">the radio did not start transmitting</string>
+	<string name="rig_error_still_keyed">the radio is still transmitting</string>
+	<string name="rig_error_interrupted">interrupted</string>
+	<!-- Hamlib's error codes 0 to 22, to translate its own English texts; empty where those are used -->
+	<string-array name="rig_errors" />
 </resources>

@@ -13,4 +13,15 @@
     <color name="level_good">#FF43A047</color>
     <color name="level_loud">#FFFB8C00</color>
     <color name="level_clipping">#FFE53935</color>
+    <!-- Radiogram: the priorities (with white text) and its screens -->
+    <color name="radiogram_routine">#FF1B5E20</color>
+    <color name="radiogram_urgent">#FF9A4600</color>
+    <color name="radiogram_welfare">#FF0D47A1</color>
+    <color name="radiogram_emergency">#FFB71C1C</color>
+    <color name="radiogram_unknown">#FF616161</color>
+    <color name="radiogram_background">#FFFFFFFF</color>
+    <color name="radiogram_text">#FF000000</color>
+    <color name="radiogram_missing">#FFB71C1C</color>
+    <color name="radiogram_button">#FF0D47A1</color>
+    <color name="radiogram_button_text">#FFFFFFFF</color>
 </resources>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Radiogram" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/radiogram_button</item>
+        <item name="colorSecondary">@color/radiogram_button</item>
+        <item name="android:windowBackground">@color/radiogram_background</item>
+        <item name="android:textColorPrimary">@color/radiogram_text</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+    </style>
+
+    <!-- The date and time pickers are Android's own dialogs, so they need Android's own themes, one for day and
+         one for night: the library's dialog themes have a white background that only its own dialogs recolour.
+         Hour and minute are wheels: on the 24-hour dial the numbers touch at the largest font size -->
+    <style name="Theme.Radiogram.Picker" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/radiogram_button</item>
+        <item name="android:timePickerStyle">@style/Radiogram.TimePicker</item>
+    </style>
+    <!-- For large fonts, where the calendar's month name runs into its arrows -->
+    <style name="Theme.Radiogram.Picker.Wheels">
+        <item name="android:datePickerStyle">@style/Radiogram.DatePicker</item>
+    </style>
+    <style name="Radiogram.DatePicker" parent="android:Widget.Material.DatePicker">
+        <item name="android:datePickerMode">spinner</item>
+        <item name="android:calendarViewShown">false</item>
+    </style>
+    <style name="Radiogram.TimePicker" parent="android:Widget.Material.TimePicker">
+        <item name="android:timePickerMode">spinner</item>
+    </style>
+
+    <style name="Radiogram" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/radiogram_text</item>
+    </style>
+    <style name="Radiogram.Title">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Radiogram.Label">
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Radiogram.Value">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="Radiogram.Note">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <!-- Shown under a field that has to be filled in -->
+    <style name="Radiogram.Missing">
+        <item name="android:textColor">@color/radiogram_missing</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:visibility">gone</item>
+    </style>
+    <style name="Radiogram.Field" parent="android:Widget.Material.EditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/radiogram_text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:importantForAutofill" tools:targetApi="26" xmlns:tools="http://schemas.android.com/tools">no</item>
+    </style>
+    <style name="Radiogram.Choice">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="Radiogram.Button">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">@drawable/radiogram_button</item>
+        <item name="android:textColor">@color/radiogram_button_text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Radiogram.Button.Quiet">
+        <item name="android:background">@drawable/radiogram_button_quiet</item>
+        <item name="android:textColor">@color/radiogram_button</item>
+    </style>
+    <style name="Radiogram.Button.InRow">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingLeft">6dp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="Radiogram.Button.InRow.Quiet">
+        <item name="android:background">@drawable/radiogram_button_quiet</item>
+        <item name="android:textColor">@color/radiogram_button</item>
+    </style>
+</resources>

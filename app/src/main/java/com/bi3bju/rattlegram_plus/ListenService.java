@@ -99,8 +99,8 @@ public class ListenService extends Service {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
             return;
         NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
-                getString(R.string.background_channel), NotificationManager.IMPORTANCE_LOW);
-        channel.setDescription(getString(R.string.background_channel_description));
+                ContextCompat.getString(this, R.string.background_channel), NotificationManager.IMPORTANCE_LOW);
+        channel.setDescription(ContextCompat.getString(this, R.string.background_channel_description));
         channel.setShowBadge(false);
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null)
@@ -119,14 +119,14 @@ public class ListenService extends Service {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_baseline_wifi_tethering_24)
-                .setContentTitle(getString(R.string.background_notification_title))
-                .setContentText(getString(R.string.background_notification_text))
+                .setContentTitle(ContextCompat.getString(this, R.string.background_notification_title))
+                .setContentText(ContextCompat.getString(this, R.string.background_notification_text))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(NotificationCompat.CATEGORY_SERVICE)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setContentIntent(openPi)
-                .addAction(0, getString(R.string.background_stop), stopPi)
+                .addAction(0, ContextCompat.getString(this, R.string.background_stop), stopPi)
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
                 .build();
     }

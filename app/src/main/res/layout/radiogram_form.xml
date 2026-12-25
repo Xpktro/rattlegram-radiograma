@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radiogram form: everything stacked and scrolling, buttons too, for very large system fonts -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Radiogram.Title"
+            android:text="@string/radiogram_title" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_number"
+            android:text="@string/radiogram_number" />
+
+        <EditText
+            android:id="@+id/radiogram_number"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapCharacters" />
+
+        <TextView
+            android:id="@+id/radiogram_number_missing"
+            style="@style/Radiogram.Missing"
+            android:text="@string/radiogram_required" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:text="@string/radiogram_priority" />
+
+        <RadioGroup
+            android:id="@+id/radiogram_priority"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/radiogram_emergency"
+                style="@style/Radiogram.Choice"
+                android:text="@string/radiogram_emergency" />
+
+            <RadioButton
+                android:id="@+id/radiogram_urgent"
+                style="@style/Radiogram.Choice"
+                android:text="@string/radiogram_urgent" />
+
+            <RadioButton
+                android:id="@+id/radiogram_welfare"
+                style="@style/Radiogram.Choice"
+                android:text="@string/radiogram_welfare" />
+
+            <RadioButton
+                android:id="@+id/radiogram_routine"
+                style="@style/Radiogram.Choice"
+                android:text="@string/radiogram_routine" />
+
+        </RadioGroup>
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_station"
+            android:text="@string/radiogram_station" />
+
+        <EditText
+            android:id="@+id/radiogram_station"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapCharacters" />
+
+        <TextView
+            android:id="@+id/radiogram_station_missing"
+            style="@style/Radiogram.Missing"
+            android:text="@string/radiogram_required" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_place"
+            android:text="@string/radiogram_place" />
+
+        <EditText
+            android:id="@+id/radiogram_place"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapWords|textMultiLine" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:text="@string/radiogram_time" />
+
+        <include
+            android:id="@+id/radiogram_time"
+            layout="@layout/radiogram_time" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_addressee"
+            android:text="@string/radiogram_addressee" />
+
+        <EditText
+            android:id="@+id/radiogram_addressee"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapWords|textMultiLine" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_message"
+            android:text="@string/radiogram_message" />
+
+        <EditText
+            android:id="@+id/radiogram_message"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapSentences|textMultiLine"
+            android:gravity="top|start"
+            android:minLines="4" />
+
+        <TextView
+            android:id="@+id/radiogram_message_missing"
+            style="@style/Radiogram.Missing"
+            android:text="@string/radiogram_required" />
+
+        <TextView
+            android:id="@+id/radiogram_words"
+            style="@style/Radiogram.Note" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_sender"
+            android:text="@string/radiogram_sender" />
+
+        <EditText
+            android:id="@+id/radiogram_sender"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapWords|textMultiLine" />
+
+        <TextView
+            style="@style/Radiogram.Title"
+            android:layout_marginTop="28dp"
+            android:text="@string/radiogram_operator" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_received_from"
+            android:text="@string/radiogram_received_from" />
+
+        <EditText
+            android:id="@+id/radiogram_received_from"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapCharacters|textMultiLine" />
+
+        <include
+            android:id="@+id/radiogram_received_time"
+            layout="@layout/radiogram_time" />
+
+        <TextView
+            style="@style/Radiogram.Label"
+            android:labelFor="@+id/radiogram_sent_to"
+            android:text="@string/radiogram_sent_to" />
+
+        <EditText
+            android:id="@+id/radiogram_sent_to"
+            style="@style/Radiogram.Field"
+            android:inputType="textCapCharacters|textMultiLine" />
+
+        <include
+            android:id="@+id/radiogram_sent_time"
+            layout="@layout/radiogram_time" />
+
+        <TextView
+            android:id="@+id/radiogram_size"
+            style="@style/Radiogram.Note" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_send"
+            style="@style/Radiogram.Button"
+            android:text="@string/radiogram_send" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_cancel"
+            style="@style/Radiogram.Button.Quiet"
+            android:text="@string/radiogram_back" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_clear"
+            style="@style/Radiogram.Button.Quiet"
+            android:text="@string/radiogram_clear" />
+    </LinearLayout>
+</ScrollView>

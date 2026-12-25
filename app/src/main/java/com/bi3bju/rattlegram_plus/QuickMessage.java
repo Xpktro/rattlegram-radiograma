@@ -86,12 +86,17 @@ final class QuickMessage {
 
     /** Starter set shown until the user changes the list; all of it can be edited or deleted. */
     static List<QuickMessage> defaults() {
+        return defaults("Copy", "Copy, thanks", "On my way", "My location", "Need help");
+    }
+
+    /** The starter set in the language of the app. */
+    static List<QuickMessage> defaults(String copy, String copyText, String onMyWay, String myLocation, String needHelp) {
         List<QuickMessage> list = new ArrayList<>();
         list.add(new QuickMessage("OK", "OK", false));
-        list.add(new QuickMessage("Copy", "Copy, thanks", false));
-        list.add(new QuickMessage("On my way", "On my way", false));
-        list.add(new QuickMessage("My location", "", true));
-        list.add(new QuickMessage("Need help", "Need help", true));
+        list.add(new QuickMessage(copy, copyText, false));
+        list.add(new QuickMessage(onMyWay, onMyWay, false));
+        list.add(new QuickMessage(myLocation, "", true));
+        list.add(new QuickMessage(needHelp, needHelp, true));
         return list;
     }
 

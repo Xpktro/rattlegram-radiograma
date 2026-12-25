@@ -108,15 +108,20 @@ final class RigController {
                 if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false))
                     openRig();
                 else
-                    fail(context.getString(R.string.rig_permission_denied));
+                    fail(text(R.string.rig_permission_denied));
             } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(intent.getAction())) {
                 if (device != null && d != null && d.getDeviceId() == device.getDeviceId()) {
                     RigUsbSerial.markGone();
-                    fail(context.getString(R.string.rig_unplugged));
+                    fail(text(R.string.rig_unplugged));
                 }
             }
         }
     };
+
+    /** In the language chosen in the app, which the application context does not follow before Android 13. */
+    private String text(int id, Object... args) {
+        return ContextCompat.getContextForLanguage(context).getString(id, args);
+    }
 
     RigController(Context context, Handler main, Listener listener) {
         this.context = context.getApplicationContext();
@@ -124,7 +129,7 @@ final class RigController {
         this.main = main;
         this.listener = listener;
         this.permissionAction = context.getPackageName() + ".RIG_USB_PERMISSION";
-        this.backend = new HamlibRig();
+        this.backend = new HamlibRig(this.context);
         RigUsbSerial.setUsbManager(usbManager);
         this.ptt = new PttCoordinator(backend, rigThread, new PttCoordinator.Scheduler() {
             @Override
@@ -190,7 +195,7 @@ final class RigController {
             if (device == null && (s.device.isEmpty() || deviceKey(driver.getDevice()).equals(s.device)))
                 device = driver.getDevice();
         if (device == null) {
-            fail(context.getString(R.string.rig_no_adapter));
+            fail(text(R.string.rig_no_adapter));
             return;
         }
         registerReceiver();
@@ -201,7 +206,7 @@ final class RigController {
             int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0;
             Intent intent = new Intent(permissionAction).setPackage(context.getPackageName());
             usbManager.requestPermission(device, PendingIntent.getBroadcast(context, 0, intent, flags));
-            setState(State.CONNECTING, context.getString(R.string.rig_waiting_permission));
+            setState(State.CONNECTING, text(R.string.rig_waiting_permission));
         }
     }
 
@@ -234,7 +239,7 @@ final class RigController {
                 if (state != State.CONNECTING)
                     return; // disconnected meanwhile
                 if (failure != null) {
-                    fail(context.getString(R.string.rig_open_failed, failure));
+                    fail(text(R.string.rig_open_failed, failure));
                 } else {
                     lastFrequency = frequency;
                     setState(State.CONNECTED, dataModeNote);
@@ -255,13 +260,13 @@ final class RigController {
                 return null; // already there; leave it as the user set it
             long target = RigModes.dataModeFor(current[0]);
             if (target == 0)
-                return context.getString(R.string.rig_data_mode_none, RigModes.name(current[0]));
+                return text(R.string.rig_data_mode_none, RigModes.name(current[0]));
             backend.setMode(target, -1);
             restoreMode = current[0];
             restoreWidth = current[1];
             return null;
         } catch (RigBackend.RigException e) {
-            return context.getString(R.string.rig_data_mode_failed, e.getMessage());
+            return text(R.string.rig_data_mode_failed, e.getMessage());
         }
     }
 
@@ -273,7 +278,7 @@ final class RigController {
         try {
             long mode = backend.getMode()[0];
             if (RigModes.dataModeFor(mode) != 0)
-                return context.getString(R.string.rig_voice_mode_note, RigModes.name(mode));
+                return text(R.string.rig_voice_mode_note, RigModes.name(mode));
         } catch (RigBackend.RigException ignored) {
             // not worth failing the connection over a reminder
         }
@@ -324,7 +329,7 @@ final class RigController {
 
     void readFrequency(Result<Double> result) {
         if (!isConnected()) {
-            result.done(null, context.getString(R.string.rig_not_connected));
+            result.done(null, text(R.string.rig_not_connected));
             return;
         }
         rigThread.execute(() -> {
@@ -343,7 +348,7 @@ final class RigController {
     /** Tunes the radio; only ever called when the user asks for it. */
     void setFrequency(double hz, Result<Double> result) {
         if (!isConnected()) {
-            result.done(null, context.getString(R.string.rig_not_connected));
+            result.done(null, text(R.string.rig_not_connected));
             return;
         }
         rigThread.execute(() -> {

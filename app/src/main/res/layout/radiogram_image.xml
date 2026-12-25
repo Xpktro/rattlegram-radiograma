@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/radiogram_image"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/gray" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <com.bi3bju.rattlegram_plus.ButtonRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <android.widget.Button
+                android:id="@+id/radiogram_zoom_in"
+                style="@style/Radiogram.Button.InRow.Quiet"
+                android:layout_marginEnd="8dp"
+                android:text="@string/radiogram_zoom_in" />
+
+            <android.widget.Button
+                android:id="@+id/radiogram_zoom_out"
+                style="@style/Radiogram.Button.InRow.Quiet"
+                android:text="@string/radiogram_zoom_out" />
+        </com.bi3bju.rattlegram_plus.ButtonRow>
+
+        <android.widget.Button
+            android:id="@+id/radiogram_save_image"
+            style="@style/Radiogram.Button"
+            android:text="@string/radiogram_save_image" />
+
+        <android.widget.Button
+            android:id="@+id/radiogram_close"
+            style="@style/Radiogram.Button.Quiet"
+            android:text="@string/radiogram_close" />
+    </LinearLayout>
+</LinearLayout>

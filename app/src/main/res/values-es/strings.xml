@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spanish texts of the original app. The radiogram texts are in radiogram_strings.xml -->
+<resources>
+	<string name="decoder_settings">Ajustes del decodificador</string>
+	<string name="encoder_settings">Ajustes del codificador</string>
+	<string name="delete">Eliminar</string>
+	<string name="delete_messages">Eliminar mensajes</string>
+	<string name="danger_zone">Zona de peligro</string>
+	<string name="sample_rate">Frecuencia de muestreo</string>
+	<string name="channel_select">Selección de canal</string>
+	<string name="channel_default">Predeterminado</string>
+	<string name="channel_first">Primero</string>
+	<string name="channel_second">Segundo</string>
+	<string name="channel_summation">Suma</string>
+	<string name="channel_analytic">Analítico</string>
+	<string name="audio_source">Fuente de audio</string>
+	<string name="source_default">Predeterminada</string>
+	<string name="source_microphone">Micrófono</string>
+	<string name="source_camcorder">Cámara de video</string>
+	<string name="source_voice_recognition">Reconocimiento de voz</string>
+	<string name="source_unprocessed">Sin procesar</string>
+	<string name="leading_noise">Ruido inicial</string>
+	<string name="quarter_second">Un cuarto de segundo</string>
+	<string name="half_second">Medio segundo</string>
+	<string name="one_second">Un segundo</string>
+	<string name="two_seconds">Dos segundos</string>
+	<string name="four_seconds">Cuatro segundos</string>
+	<string name="eight_seconds">Ocho segundos</string>
+	<string name="quarter_minute">Un cuarto de minuto</string>
+	<string name="half_minute">Medio minuto</string>
+	<string name="one_minute">Un minuto</string>
+	<string name="two_minutes">Dos minutos</string>
+	<string name="fancy_header">Encabezado decorativo</string>
+	<string name="repeater_mode">Modo repetidor</string>
+	<string name="delay">Retardo</string>
+	<string name="no_delay">Sin retardo</string>
+	<string name="debounce">Antirrebote</string>
+	<string name="allow_bouncing">Permitir rebotes</string>
+	<string name="night_mode">Modo nocturno</string>
+	<string name="enable">Activar</string>
+	<string name="disable">Desactivar</string>
+	<string name="language">Idioma (Language)</string>
+	<string name="language_phone">El del teléfono</string>
+	<string name="force_quit">Forzar cierre</string>
+	<string name="enable_ultrasonic">Activar ultrasonido</string>
+	<string name="quit">Salir</string>
+	<string name="close">Cerrar</string>
+	<string name="okay">Aceptar</string>
+	<string name="cancel">Cancelar</string>
+	<string name="draft">Borrador</string>
+	<string name="discard">Descartar</string>
+	<string name="transmit">Transmitir</string>
+	<string name="ping">Ping</string>
+	<string name="compose">Redactar</string>
+	<string name="compose_message">Redactar mensaje</string>
+	<string name="call_sign">Indicativo</string>
+	<string name="call_hint">Su indicativo aquí</string>
+	<string name="message_hint">Su mensaje aquí</string>
+	<string name="carrier_frequency">Frecuencia portadora</string>
+	<string name="audio_init_failed">No se pudo iniciar el audio. Pruebe otros ajustes. Forzar el cierre y volver a abrir la aplicación también puede ayudar.</string>
+	<string name="audio_setup_failed">No se pudo configurar el audio. Pruebe otros ajustes.</string>
+	<string name="audio_permission_denied">Acceso al micrófono denegado. Revise los permisos.</string>
+	<string name="audio_recording_error">No se pudo grabar audio. Revise si el acceso está bloqueado. Si hace falta, reinicie el teléfono para recuperar el acceso.</string>
+	<string name="listening">Escuchando</string>
+	<string name="transmitting">Transmitiendo</string>
+	<string name="ignoring">Ignorando</string>
+	<string name="spectrum_analyzer">Analizador de espectro</string>
+	<string name="spectrum_description">Espectro de la señal de audio</string>
+	<string name="spectrogram_description">Espectrograma de la señal de audio</string>
+	<string name="from_status">De %1$s - Modo %2$d - CFO %3$.2f Hz</string>
+	<plurals name="strong_bytes_left">
+		<item quantity="one">Modo robusto (19): queda %d byte</item>
+		<item quantity="many">Modo robusto (19): quedan %d bytes</item>
+		<item quantity="other">Modo robusto (19): quedan %d bytes</item>
+	</plurals>
+	<plurals name="medium_bytes_left">
+		<item quantity="one">Modo normal (18): queda %d byte</item>
+		<item quantity="many">Modo normal (18): quedan %d bytes</item>
+		<item quantity="other">Modo normal (18): quedan %d bytes</item>
+	</plurals>
+	<plurals name="normal_bytes_left">
+		<item quantity="one">Modo rápido (17): queda %d byte</item>
+		<item quantity="many">Modo rápido (17): quedan %d bytes</item>
+		<item quantity="other">Modo rápido (17): quedan %d bytes</item>
+	</plurals>
+	<plurals name="over_capacity">
+		<item quantity="one">Sobra %d byte</item>
+		<item quantity="many">Sobran %d bytes</item>
+		<item quantity="other">Sobran %d bytes</item>
+	</plurals>
+	<plurals name="bits_flipped">
+		<item quantity="one">%d bit corregido</item>
+		<item quantity="many">%d bits corregidos</item>
+		<item quantity="other">%d bits corregidos</item>
+	</plurals>
+	<string name="received">Recibido</string>
+	<string name="transmitted">Transmitido</string>
+	<string name="repeated">Repetido</string>
+	<string name="preamble_fail">Fallo de preámbulo</string>
+	<string name="preamble_nope">Modo %1$d no compatible</string>
+	<string name="preamble_ping">Ping recibido</string>
+	<string name="sent_ping">Ping enviado</string>
+	<string name="heap_error">Memoria insuficiente</string>
+	<string name="decoding_failed">No se pudo decodificar</string>
+	<string name="payload_unknown">Contenido desconocido</string>
+	<string name="force_quit_prompt">¿Seguro que quiere forzar el cierre de la aplicación?</string>
+	<string name="delete_messages_prompt">¿Seguro que quiere eliminar todos los mensajes para siempre?</string>
+	<string name="enable_ultrasonic_prompt">¿Seguro que quiere activar la transmisión en frecuencias ultrasónicas?
+\n\nADVERTENCIA:\nLas frecuencias de muestreo más altas (44.1 y 48 kHz) permiten portadoras por encima de 16 kHz para transmitir en ultrasonido. La exposición prolongada a sonidos muy agudos puede dañar su oído, aunque no los oiga.
+	</string>
+	<string name="privacy_policy">Política de privacidad</string>
+	<string name="privacy_policy_text">Para decodificar mensajes de texto codificados en COFDMTV, Rattlegram Plus Plus necesita acceso al micrófono.
+El acceso al micrófono se considera un permiso delicado y usted tiene derecho a saber qué hace Rattlegram Plus Plus con él:
+Lo que se graba con el micrófono sólo se usa para el decodificador COFDMTV y para el analizador de espectro, que muestra su contenido en frecuencias.
+Rattlegram Plus Plus usa una memoria temporal muy pequeña y volátil, y la sobrescribe constantemente con datos nuevos del micrófono.
+El mensaje de texto que resulta del decodificador COFDMTV es el único dato que se guarda de forma permanente en su teléfono.</string>
+	<string name="about">Acerca de Rattlegram Plus Plus</string>
+	<string name="about_text">Rattlegram Plus Plus %1$s
+\n\npor doodlecomms\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus
+\n\nInformar de un problema o sugerir una función:\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus/issues
+\n\nBasado en Rattlegram Plus de BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
+\n\ny en Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram
+\n\nLea el descargo de responsabilidad (DISCLAIMER) al final de esta página.
+\n\nRattlegram Plus Plus transmite mensajes de texto cortos como audio codificado en COFDMTV y se basa en software de código abierto:
+\n\nImplementación y especificación del módem OFDM:\nhttps://github.com/aicodix/modem\nBSD Zero Clause License
+\n\nDecodificación polar por listas y por estadísticas ordenadas:\nhttps://github.com/aicodix/code\nBSD Zero Clause License
+\n\nProcesamiento digital de señales:\nhttps://github.com/aicodix/dsp\nBSD Zero Clause License
+\n\nTipo de letra del encabezado decorativo:\nhttp://terminus-font.sourceforge.net\nSIL Open Font License
+\n\nAudio de radio por Bluetooth (códec SBC):\nhttps://github.com/google/libsbc\nApache License 2.0
+\n\nCódigos QR:\nhttps://github.com/zxing/zxing\nhttps://github.com/journeyapps/zxing-android-embedded\nApache License 2.0
+\n\nControl opcional del equipo (Hamlib):\nhttps://github.com/Hamlib/Hamlib\nGNU Lesser General Public License 2.1 o posterior. Hamlib se incluye como biblioteca aparte (libhamlib.so) con parches para Android. Su código fuente, los parches y las instrucciones para recompilarla y reemplazarla:\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus/tree/main/hamlib\nhttps://github.com/doodlecomms/hamlib-android
+\n\nAdaptadores serie USB (CAT):\nhttps://github.com/mik3y/usb-serial-for-android\nMIT License, Copyright (c) 2011-2013 Google Inc., Copyright (c) 2013 Mike Wakerly
+\n\nDetalles del protocolo Bluetooth de BTech UV-Pro / Vero VR-N76, de HTCommander:\nhttps://github.com/Ylianst/HTCommander
+\n\nDISCLAIMER (texto original en inglés):\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</string>
+	<string name="base37_characters">(espacio, 0–9, A-Z)</string>
+
+	<!-- Password -->
+	<string name="password">Contraseña</string>
+	<string name="password_dialog_title">Cambiar contraseña</string>
+	<string name="generate_random_password">Generar contraseña al azar</string>
+	<string name="password_empty_error">La contraseña no puede estar vacía</string>
+	<string name="password_length_error">La contraseña debe ocupar entre 8 y 256 bytes en UTF-8</string>
+	<string name="password_updated">Contraseña actualizada</string>
+	<string name="password_length_hint">La contraseña debe ocupar entre 8 y 256 bytes en UTF-8</string>
+
+	<!-- Encryption -->
+	<string name="encrypt_message">Cifrar mensaje</string>
+	<string name="encryption_disabled_no_password">Ponga una contraseña antes de cifrar</string>
+	<string name="encryption_failed">No se pudo cifrar</string>
+	<string name="encrypted_message_too_long">El mensaje cifrado es demasiado largo. Acórtelo.</string>
+	<string name="transmitted_encrypted">Transmitido 🔒</string>
+	<string name="received_decrypted">Recibido 🔒</string>
+
+	<plurals name="bytes_left">
+		<item quantity="one">Queda %d byte</item>
+		<item quantity="many">Quedan %d bytes</item>
+		<item quantity="other">Quedan %d bytes</item>
+	</plurals>
+	<plurals name="over_capacity_neg">
+		<item quantity="one">Sobra %d byte</item>
+		<item quantity="many">Sobran %d bytes</item>
+		<item quantity="other">Sobran %d bytes</item>
+	</plurals>
+
+	<!-- ========== Location ========== -->
+	<string name="location_button">Enviar ubicación</string>
+	<string name="open_map">Abrir mapa</string>
+	<string name="location_acquired">Ubicación obtenida</string>
+	<string name="location_failed">No se pudo obtener la ubicación. Revise el GPS o la red.</string>
+	<string name="location_permission_denied">Permiso de ubicación denegado</string>
+	<string name="location_service_disabled">Active el servicio de ubicación</string>
+	<string name="location_fetching">Obteniendo la ubicación…</string>
+	<string name="location_parse_failed">No se pudo leer la ubicación</string>
+	<string name="location_format_error">Formato de ubicación no válido</string>
+	<string name="location_default_label">Ubicación</string>
+	<string name="no_map_or_browser">No hay una aplicación de mapas ni un navegador</string>
+
+	<!-- ========== Beacon ========== -->
+	<string name="beacon_started">Baliza iniciada: transmite cada 60 segundos</string>
+	<string name="beacon_stopped">Baliza detenida</string>
+
+	<!-- ========== Contacts ========== -->
+	<string name="contacts">Contactos</string>
+	<string name="contact_note">Nota</string>
+	<string name="contact_hint">Mantenga pulsada una zona vacía para agregar, o un contacto para editarlo o eliminarlo</string>
+	<string name="contact_edit">Editar</string>
+	<string name="contact_call_sign_empty">El indicativo no puede estar vacío</string>
+	<string name="contact_limit_reached">Se alcanzó el límite de contactos (100)</string>
+	<string name="contact_delete_prompt">¿Eliminar este contacto?</string>
+	<string name="contact_auto_added_at">Agregado automáticamente: %1$s</string>
+	<string name="remember_password">Recordar la contraseña en este teléfono</string>
+	<string name="password_remembered">Contraseña actualizada y recordada en este teléfono</string>
+	<string name="password_remember_failed">Contraseña actualizada, pero no se pudo guardar de forma segura en este teléfono. Tendrá que escribirla otra vez la próxima vez.</string>
+	<!-- Acknowledgments -->
+	<string name="acknowledgments">Confirmaciones</string>
+	<string name="ack_off">Desactivadas</string>
+	<string name="ack_addressed">Mensajes dirigidos a mí</string>
+	<string name="ack_all">Todos los mensajes</string>
+	<string name="ack_enable_addressed_prompt">Cuando llegue un mensaje que empiece con @su indicativo, este teléfono transmitirá automáticamente una confirmación corta (\"ACK\" y un identificador de 4 caracteres) unos segundos después. Su radio transmitirá por sí sola. ¿Activar?</string>
+	<string name="ack_enable_all_prompt">Este teléfono transmitirá automáticamente una confirmación corta por CADA mensaje que reciba. Su radio transmitirá por sí sola y, si varias estaciones hacen lo mismo, pueden responder al mismo tiempo. ¿Activar?</string>
+	<string name="ack_needs_call_sign">Ponga primero su indicativo. Las confirmaciones se transmiten con su indicativo.</string>
+	<string name="ack_sent">Confirmación enviada</string>
+	<string name="ack_received">✓ Confirmado por %1$s a las %2$s</string>
+	<string name="ack_other">Confirmó un mensaje (no es nuestro)</string>
+	<string name="resend_title">¿Enviar de nuevo?</string>
+	<string name="resend">Enviar</string>
+	<string name="resend_unreadable">Este mensaje sigue cifrado (este teléfono no tiene su contraseña), así que no se puede enviar de nuevo.</string>
+	<string name="resend_picture">Para enviar una imagen otra vez, tóquela y elija Enviar de nuevo.</string>
+	<string name="resend_unencrypted_warning">⚠ No hay contraseña, así que saldrá SIN CIFRAR. Cualquiera que escuche puede leerlo.</string>
+	<!-- Pictures -->
+	<string name="picture_button">Imagen</string>
+	<string name="picture">Imagen</string>
+	<string name="picture_label">📷 Imagen</string>
+	<string name="picture_send_title">Enviar una imagen</string>
+	<string name="picture_take">Tomar una foto</string>
+	<string name="picture_choose">Elegir de la galería</string>
+	<string name="picture_size">Tamaño</string>
+	<string name="picture_size_small">Pequeño</string>
+	<string name="picture_size_medium">Mediano</string>
+	<string name="picture_size_large">Grande</string>
+	<string name="picture_robust">Robusto (más lento, para señales débiles)</string>
+	<string name="picture_encrypt">Cifrar imagen</string>
+	<string name="picture_encrypt_no_password">Cifrar imagen (ponga primero una contraseña)</string>
+	<string name="picture_info">%1$.1f KB · %2$d partes + %3$d de reserva · unos %4$d:%5$02d min</string>
+	<string name="picture_too_large">Demasiado grande para enviar. Elija un tamaño menor.</string>
+	<string name="picture_busy">Todavía está transmitiendo. Intente de nuevo cuando termine.</string>
+	<string name="picture_load_failed">No se pudo abrir esa imagen</string>
+	<string name="picture_camera_denied">Se necesita el permiso de cámara para tomar una foto</string>
+	<string name="picture_sending">Enviando parte %1$d de %2$d…</string>
+	<string name="picture_sent">Enviada en %1$d partes</string>
+	<string name="picture_stopped">Detenida después de %1$d de %2$d partes</string>
+	<string name="picture_stop_prompt">¿Dejar de enviar esta imagen?</string>
+	<string name="picture_stop">Detener</string>
+	<string name="picture_receiving">📷 Recibiendo imagen… %1$d de %2$d partes necesarias</string>
+	<string name="picture_locked">🔒 Imagen cifrada. Ponga la contraseña correcta y toque aquí.</string>
+	<string name="picture_still_locked">Sigue sin poder abrirse. Revise que la contraseña sea la misma del remitente.</string>
+	<string name="picture_corrupt">📷 La imagen llegó dañada y no se puede mostrar</string>
+	<string name="picture_missing">Todavía faltan %1$d parte(s). Pida al remitente que toque la imagen y elija Enviar de nuevo.</string>
+	<string name="picture_incomplete_old">Esta imagen no llegó completa.</string>
+	<string name="picture_missing_file">El archivo de la imagen ya no está disponible</string>
+	<string name="picture_save">Guardar en la galería</string>
+	<string name="picture_saved">Guardada en Pictures/Rattlegram++</string>
+	<string name="picture_save_failed">No se pudo guardar la imagen</string>
+	<string name="picture_send_again">Enviar de nuevo</string>
+	<!-- Password QR code -->
+	<string name="password_show_qr">Mostrar QR</string>
+	<string name="password_scan_qr">Leer QR</string>
+	<string name="password_paste">Pegar</string>
+	<string name="password_qr_title">Código QR de la contraseña</string>
+	<string name="password_qr_warning">Cualquiera que escanee o fotografíe este código puede leer sus mensajes cifrados. Muéstrelo sólo a personas de confianza.</string>
+	<string name="password_qr_failed">No se pudo crear el código QR</string>
+	<string name="password_scan_prompt">Apunte la cámara al código QR de la contraseña</string>
+	<string name="password_scanned">Contraseña tomada del código QR. Toque Aceptar para usarla.</string>
+	<string name="password_clipboard_empty">No hay nada que pegar. Copie primero la contraseña.</string>
+	<string name="delete_messages_on_close">Eliminar mensajes al cerrar</string>
+	<string name="delete_messages_on_close_prompt">Todos los mensajes se eliminarán para siempre cada vez que se cierre la aplicación. ¿Activar?</string>
+	<string name="hide_call_sign">Ocultar mi indicativo en los mensajes cifrados</string>
+	<string name="hide_call_sign_prompt">Los mensajes, ubicaciones, imágenes y confirmaciones cifrados mostrarán ANONYMOUS en el aire. Su indicativo va dentro del cifrado, así que sólo las estaciones con la contraseña (y Rattlegram++ 1.2 o posterior) pueden ver quién los envió. Cada mensaje pierde unos caracteres para llevarlo.\n\nEn las bandas de radioaficionados, las transmisiones deben identificar a la estación y el cifrado por lo general no está permitido. Úselo sólo donde sea legal. ¿Activar?</string>
+	<string name="call_sign_hidden_note">🔒 Indicativo oculto (se envía como ANONYMOUS)</string>
+	<string name="received_hidden">Recibido 🔒 (indicativo oculto)</string>
+	<string name="app_lock">Bloquear la aplicación al abrir</string>
+	<string name="app_lock_title">Desbloquear Rattlegram++</string>
+	<string name="app_lock_subtitle">Use su huella, su rostro o el bloqueo de pantalla</string>
+	<string name="app_locked">Rattlegram++ está bloqueado</string>
+	<string name="unlock">Desbloquear</string>
+	<string name="app_lock_needs_screen_lock">Ponga primero un bloqueo de pantalla (PIN, patrón o contraseña) en este teléfono.</string>
+	<string name="app_lock_enabled">El bloqueo está activado. Las capturas de pantalla y la vista previa en aplicaciones recientes quedan bloqueadas.</string>
+	<string name="app_lock_no_screen_lock">El bloqueo está activado, pero este teléfono no tiene bloqueo de pantalla, así que no se pudo bloquear la aplicación.</string>
+	<string name="wipe_all_data">Borrar todos los datos</string>
+	<string name="wipe_all_data_prompt">Borra para siempre todo lo que Rattlegram++ guardó en este teléfono: todos los mensajes, imágenes y ubicaciones, la contraseña (escrita y guardada), su indicativo, los contactos y todos los ajustes. La aplicación se cerrará. No se puede deshacer.</string>
+	<string name="wipe">Borrar todo</string>
+	<plurals name="messages_unlocked">
+		<item quantity="one">%d mensaje cifrado desbloqueado</item>
+		<item quantity="many">%d mensajes cifrados desbloqueados</item>
+		<item quantity="other">%d mensajes cifrados desbloqueados</item>
+	</plurals>
+	<!-- SALUTE report -->
+	<string name="salute_button">Informe SALUTE</string>
+	<string name="salute_title">Informe SALUTE</string>
+	<string name="salute_size">S – Tamaño</string>
+	<string name="salute_size_hint">Cuántos (personas, vehículos)</string>
+	<string name="salute_activity">A – Actividad</string>
+	<string name="salute_activity_hint">Qué están haciendo</string>
+	<string name="salute_location">L – Lugar</string>
+	<string name="salute_location_hint">Cuadrícula, lat/long o punto de referencia</string>
+	<string name="salute_unit">U – Unidad</string>
+	<string name="salute_unit_hint">Unidad, uniforme, distintivos</string>
+	<string name="salute_time">T – Hora</string>
+	<string name="salute_time_hint">Cuándo se vio, p. ej. 12:54UTC</string>
+	<string name="salute_equipment">E – Equipo</string>
+	<string name="salute_equipment_hint">Armas, vehículos, equipo</string>
+	<string name="salute_from_gps">Del GPS</string>
+	<string name="salute_now">Ahora</string>
+	<string name="salute_utc">UTC</string>
+	<string name="salute_local">Local</string>
+	<string name="salute_bytes_left">Quedan %1$d bytes</string>
+	<string name="salute_bytes_left_encrypted">Quedan %1$d bytes (cifrado)</string>
+	<string name="salute_bytes_over">Sobran %1$d bytes. Acorte algunos campos.</string>
+	<string name="salute_bytes_over_encrypted">Sobran %1$d bytes para un mensaje cifrado. Acorte algunos campos.</string>
+	<string name="salute_mgrs_unavailable">MGRS no está disponible en esta latitud; se usa lat/long</string>
+	<!-- Bluetooth radio -->
+	<string name="bluetooth_radio">Radio Bluetooth</string>
+	<!-- Optional Hamlib rig control -->
+	<string name="rig_control">Control del equipo (Hamlib)</string>
+	<string name="rig_enable">Activar el control del equipo con Hamlib</string>
+	<string name="rig_intro">Opcional. Controla una radio con un cable serie USB (CAT): lee y cambia su frecuencia, y activa el PTT en cada transmisión. Déjelo desactivado para usar la aplicación como antes.</string>
+	<string name="rig_model">Modelo de radio</string>
+	<string name="rig_model_hint">Toque para elegir o escriba para buscar (p. ej. FT-857)</string>
+	<string name="rig_model_count">Modelo de radio (Hamlib admite %1$d; toque para verlos todos o escriba para buscar)</string>
+	<string name="rig_device">Adaptador serie USB (CAT)</string>
+	<string name="rig_no_devices">No hay ningún adaptador serie USB conectado</string>
+	<string name="rig_baud">Velocidad en baudios (debe coincidir con la velocidad CAT de la radio)</string>
+	<string name="rig_baud_hint_ft857">FT-857D: ponga la velocidad CAT en el menú 19 igual a la velocidad de arriba. La radio debe estar en modo PKT para enviar el audio de Rattlegram por la toma DATA: póngalo con el botón MODE o marque \"Poner la radio en modo de datos\" más abajo.</string>
+	<string name="rig_cat_ptt">Activar el PTT de la radio por CAT</string>
+	<string name="rig_key_up_delay">Espera tras activar el PTT (ms)</string>
+	<string name="rig_data_mode">Poner la radio en modo de datos mientras esté conectada (p. ej. FM → PKT) y devolverla después a su modo</string>
+	<string name="rig_data_mode_hint">La mayoría de las radios sólo transmite el audio de la toma de datos en un modo de datos (PKT, DIG, USB-D…). Déjelo desactivado si su audio entra por la toma del micrófono.</string>
+	<string name="rig_voice_mode_note">Conectado. La radio está en %1$s: si el audio de Rattlegram entra por la toma de datos, cámbiela a su modo de datos (PKT en el FT-857D).</string>
+	<string name="rig_data_mode_none">Conectado, pero no hay un modo de datos para el modo %1$s de la radio. Ponga su modo de datos a mano.</string>
+	<string name="rig_data_mode_failed">Conectado, pero no se pudo poner la radio en modo de datos (%1$s). Ponga su modo de datos (p. ej. PKT) a mano.</string>
+	<string name="rig_connect">Conectar</string>
+	<string name="rig_disconnect">Desconectar</string>
+	<string name="rig_read">Leer</string>
+	<string name="rig_set">Fijar</string>
+	<string name="rig_frequency_hint">Frecuencia en MHz</string>
+	<string name="rig_frequency">Frecuencia de la radio: %1$s</string>
+	<string name="rig_frequency_unknown">Frecuencia de la radio: no disponible</string>
+	<string name="rig_test_ptt">Probar PTT (2 s)</string>
+	<string name="tune_title">Sintonizar la radio</string>
+	<string name="tune_button">Sintonizar…</string>
+	<string name="tune_up">Subir un paso</string>
+	<string name="tune_down">Bajar un paso</string>
+	<string name="tune_step">Paso %1$s</string>
+	<string name="tune_saved">Frecuencias guardadas (toque para sintonizar, mantenga pulsado para eliminar)</string>
+	<string name="tune_saved_none">Todavía no hay.</string>
+	<string name="tune_save">Guardar esta frecuencia</string>
+	<string name="tune_save_name">Nombre (opcional), p. ej. Simplex</string>
+	<string name="tune_delete_prompt">¿Eliminar %1$s de las frecuencias guardadas?</string>
+	<string name="tune_reading">Leyendo la radio…</string>
+	<string name="tune_tuning">Sintonizando…</string>
+	<string name="tune_busy">No se puede mientras transmite: espere a que termine la transmisión.</string>
+	<string name="rig_test_ptt_prompt">Esto activa el PTT durante 2 segundos sin audio, así que la radio transmite una portadora. Revise la frecuencia y la potencia, y use una antena o una carga fantasma. ¿Transmitir ahora?</string>
+	<string name="rig_state_disconnected">Sin conexión</string>
+	<string name="rig_state_connecting">Conectando…</string>
+	<string name="rig_state_connected">Conectado: %1$s</string>
+	<string name="rig_unavailable">Hamlib no funciona en este teléfono (%1$s).</string>
+	<string name="rig_choose_model">Elija primero un modelo de radio.</string>
+	<string name="rig_no_adapter">No hay conectado ningún adaptador serie USB que corresponda.</string>
+	<string name="rig_waiting_permission">Permita el acceso al adaptador USB cuando Android lo pregunte.</string>
+	<string name="rig_permission_denied">Se negó el permiso de USB, así que la radio no se conectó.</string>
+	<string name="rig_unplugged">Se desconectó el adaptador USB; la radio quedó sin conexión.</string>
+	<string name="rig_open_failed">No se pudo conectar con la radio: %1$s. Revise el cable, el modelo y que la velocidad en baudios coincida con el ajuste CAT de la radio.</string>
+	<string name="rig_not_connected">La radio no está conectada.</string>
+	<string name="rig_bad_frequency">Escriba una frecuencia en MHz, p. ej. 145.050</string>
+	<string name="rig_frequency_failed">Frecuencia: %1$s</string>
+	<string name="rig_set_frequency_unsupported">Este modelo de radio no se puede sintonizar con Hamlib.</string>
+	<string name="rig_ptt_unsupported">Hamlib no puede activar el PTT de este modelo por CAT; desactive \"Activar el PTT de la radio por CAT\".</string>
+	<string name="rig_keying">Activando el PTT de la radio…</string>
+	<string name="rig_ptt_failed">No se transmitió: no se pudo activar el PTT de la radio (%1$s).</string>
+	<string name="rig_needs_connection">No se transmitió: el control con Hamlib está activado, pero la radio no está conectada. Conéctela en Control del equipo (Hamlib) o desactive Hamlib.</string>
+	<string name="rig_unkey_failed">No se pudo soltar el PTT de la radio (%1$s). ¡Compruebe que dejó de transmitir!</string>
+	<string name="rig_watchdog">El PTT de la radio estuvo activado demasiado tiempo y se soltó por seguridad.</string>
+	<string name="rig_bt_radio_note">La radio Bluetooth está conectada, así que las transmisiones van a ella y Hamlib no activa el PTT de la radio CAT.</string>
+	<string name="radio_connection">Conectar / Desconectar</string>
+	<string name="radio_mute_speaker">Silenciar el altavoz de la radio</string>
+	<string name="radio_connected_muted">Conectado a %1$s. Su altavoz queda en silencio mientras esté conectado.</string>
+	<string name="radio_disconnected_muted">%1$s se desconectó. Si su altavoz sigue en silencio, gire la perilla de volumen o vuelva a conectar.</string>
+	<string name="radio_choose">Elija su radio</string>
+	<string name="radio_connect">Conectar</string>
+	<string name="radio_disconnect">Desconectar</string>
+	<string name="radio_connecting">Conectando con %1$s…</string>
+	<string name="radio_connected_to">Conectado a %1$s</string>
+	<string name="radio_connected_tip">Conectado a %1$s. Consejo: puede bajar todo el volumen de la radio; la decodificación sigue funcionando.</string>
+	<string name="radio_listening">Escuchando por %1$s</string>
+	<string name="radio_disconnected">%1$s se desconectó</string>
+	<string name="radio_connect_failed">No se pudo conectar con %1$s. Compruebe que esté encendida y cierre otras aplicaciones que la usen (como HTCommander).</string>
+	<string name="radio_pair_new">Vincular una radio nueva</string>
+	<string name="radio_pair_title">Vincule su radio</string>
+	<string name="radio_pair_help">1. Ponga la BTECH UV-Pro en modo de vinculación (vea el manual de la radio). Su luz parpadea en rojo y verde mientras está en ese modo.\n\n2. Abra los ajustes de Bluetooth de este teléfono y vincule la radio. Aparece como UV-PRO.\n\n3. Vuelva aquí y elija otra vez Radio Bluetooth.</string>
+	<string name="radio_open_bluetooth_settings">Abrir los ajustes de Bluetooth</string>
+	<string name="radio_bluetooth_off">Active primero el Bluetooth</string>
+	<string name="radio_permission_denied">Permiso de Bluetooth denegado</string>
+	<string name="radio_busy">La radio todavía está transmitiendo</string>
+	<string name="radio_disconnect_first">Desconecte primero la radio Bluetooth</string>
+	<!-- Quick messages -->
+	<string name="quick_messages">Mensajes rápidos</string>
+	<string name="quick_hint">Toque para enviar. Mantenga pulsado para editar o eliminar.</string>
+	<string name="quick_empty">No hay mensajes rápidos. Toque Agregar para crear uno.</string>
+	<string name="quick_add">Agregar</string>
+	<string name="quick_new">Nuevo mensaje rápido</string>
+	<string name="quick_edit">Editar mensaje rápido</string>
+	<string name="quick_save">Guardar</string>
+	<string name="quick_label_hint">Nombre del botón (opcional)</string>
+	<string name="quick_text_hint">Texto del mensaje</string>
+	<string name="quick_add_location">Agregar mi ubicación</string>
+	<string name="quick_confirm">Preguntar antes de enviar</string>
+	<string name="quick_send">Enviar</string>
+	<string name="quick_times_every">veces, cada</string>
+	<string name="quick_seconds">segundos</string>
+	<string name="quick_repeat_hint">Hasta 5 veces, con 5 a 600 segundos entre una y otra. Cada una sale como un mensaje aparte. Deje tiempo entre ellas para la propia transmisión y para las respuestas.</string>
+	<string name="quick_bytes">%1$d de %2$d bytes</string>
+	<string name="quick_bytes_location">%1$d de %2$d bytes, con espacio para la ubicación</string>
+	<string name="quick_too_long">Sobran %1$d bytes</string>
+	<string name="quick_needs_content">Escriba un mensaje o marque Agregar mi ubicación</string>
+	<string name="quick_delete_prompt">¿Eliminar el mensaje rápido “%1$s”?</string>
+	<string name="quick_send_prompt">¿Enviar “%1$s”?</string>
+	<string name="quick_send_detail_location">Se agrega su ubicación actual.</string>
+	<string name="quick_send_detail_encrypted">Se envía cifrado.</string>
+	<string name="quick_send_detail_repeats">Se envía %1$d veces, cada %2$d segundos.</string>
+	<string name="quick_no_location">No se pudo obtener su ubicación, así que el mensaje salió sin ella</string>
+	<string name="quick_repeat_pending">Se envía otra vez en %1$d s (%2$d de %3$d)</string>
+	<string name="quick_stop_repeats">Detener las repeticiones</string>
+	<string name="quick_repeats_stopped">Repeticiones detenidas</string>
+	<string name="quick_busy">Todavía está transmitiendo; intente de nuevo en un momento</string>
+	<string name="quick_default_copy">Copiado</string>
+	<string name="quick_default_copy_text">Copiado, gracias</string>
+	<string name="quick_default_on_my_way">En camino</string>
+	<string name="quick_default_my_location">Mi ubicación</string>
+	<string name="quick_default_need_help">Necesito ayuda</string>
+	<!-- Replay protection -->
+	<string name="replay_protection">Protección contra repeticiones</string>
+	<string name="replay_explanation">Quien grabe uno de sus mensajes cifrados no puede leerlo, pero podría reproducir la grabación más tarde, por ejemplo para repetir un viejo \"venga a la puerta norte\". Con esta protección, cada mensaje cifrado que envía lleva la hora en que salió, oculta dentro del cifrado. Así, los mensajes cifrados sólo se aceptan si se enviaron hace poco, y cada uno una sola vez.</string>
+	<string name="replay_enable">Rechazar mensajes cifrados viejos y repetidos</string>
+	<string name="replay_window_title">Aceptar mensajes enviados con una diferencia de hasta:</string>
+	<string name="replay_window_choice">%1$s con el reloj de este teléfono</string>
+	<string name="replay_clock">Reloj de este teléfono: %1$s UTC</string>
+	<string name="replay_requirements">Actívela en todas las estaciones del grupo: un mensaje cifrado sin hora se rechaza, y las versiones de Rattlegram++ anteriores a la 1.5 muestran un código corto ~T: al comienzo de los mensajes de una estación que la usa. Los relojes de los teléfonos deben coincidir dentro del tiempo elegido arriba (la zona horaria no importa); compárelos con el reloj que se ve aquí. Una copia que un repetidor retransmita poco después del original se descarta como repetida. Las imágenes no están protegidas.</string>
+	<string name="replay_needs_password">La protección contra repeticiones sólo se aplica a los mensajes cifrados; ponga primero una contraseña (Zona de peligro → Contraseña)</string>
+	<string name="replay_no_stamp">Protección contra repeticiones: mensaje de %1$s sin hora</string>
+	<string name="replay_too_old">Protección contra repeticiones: %1$s, %2$d s de atraso</string>
+	<string name="replay_from_future">Protección contra repeticiones: %1$s, %2$d s adelantado al reloj</string>
+	<string name="replay_replayed">Protección contra repeticiones: mensaje repetido de %1$s</string>
+	<plurals name="replay_not_unlocked">
+		<item quantity="one">%d mensaje cifrado era demasiado viejo cuando llegó y sigue bloqueado (protección contra repeticiones)</item>
+		<item quantity="many">%d mensajes cifrados eran demasiado viejos cuando llegaron y siguen bloqueados (protección contra repeticiones)</item>
+		<item quantity="other">%d mensajes cifrados eran demasiado viejos cuando llegaron y siguen bloqueados (protección contra repeticiones)</item>
+	</plurals>
+	<!-- Receive filters -->
+	<string name="receive_filters">Filtros de recepción</string>
+	<string name="filter_duplicates">Ignorar copias repetidas</string>
+	<string name="filter_duplicates_hint">El mismo mensaje de la misma estación dentro de 10 minutos se muestra una sola vez, por ejemplo cuando un repetidor lo envía de nuevo.</string>
+	<string name="filter_unencrypted">Ignorar mensajes sin cifrar</string>
+	<string name="filter_unencrypted_hint">Sólo se muestran mensajes, ubicaciones e imágenes cifrados; los que llegan sin cifrar y los pings se descartan. Los mensajes cifrados que todavía no puede abrir se guardan y se desbloquean cuando escriba la contraseña. Las confirmaciones siguen contando.</string>
+	<string name="filter_contacts">Mostrar sólo mensajes de mis contactos</string>
+	<string name="filter_contacts_hint">Los mensajes de indicativos que no estén en Contactos se descartan, y los indicativos nuevos ya no se agregan solos a Contactos. Un indicativo oculto se comprueba al descifrar el mensaje; si no se puede descifrar, se descarta.</string>
+	<string name="filter_own_call">Ignorar mi propio indicativo</string>
+	<string name="filter_own_call_hint">Descarta los mensajes que llegan con su indicativo, como su propio mensaje devuelto por un repetidor.</string>
+	<string name="filter_note">Los mensajes filtrados no se muestran, no se confirman ni se retransmiten en modo repetidor; la línea de estado dice por qué. Un indicativo es sólo un texto que escribió el remitente, así que estos filtros reducen el ruido, pero no prueban quién envió un mensaje. Eso sólo lo hace el cifrado.</string>
+	<string name="filter_unencrypted_needs_password">Ponga primero una contraseña (Zona de peligro → Contraseña), o se descartarán todos los mensajes.</string>
+	<string name="filter_contacts_empty">Contactos está vacío, así que se descartarán todos los mensajes hasta que agregue alguno.</string>
+	<string name="filtered_duplicate">Se ignoró un mensaje repetido de %1$s</string>
+	<string name="filtered_unencrypted">Se ignoró un mensaje sin cifrar de %1$s</string>
+	<string name="filtered_not_contact">Se ignoró un mensaje de %1$s (no está en Contactos)</string>
+	<string name="filtered_own_call">Se ignoró un mensaje con mi indicativo</string>
+	<!-- New-message notifications -->
+	<string name="notifications">Notificaciones</string>
+	<string name="notify_messages">Avisar de mensajes nuevos</string>
+	<string name="notify_sound_settings">Sonido y vibración…</string>
+	<string name="notify_channel">Mensajes nuevos</string>
+	<string name="notify_channel_description">Mensajes recibidos mientras la aplicación no está en pantalla</string>
+	<string name="notify_new_message">Mensaje nuevo</string>
+	<string name="notify_from">Mensaje de %1$s</string>
+	<string name="notify_locked">Mensaje cifrado (necesita la contraseña)</string>
+	<string name="notify_picture">📷 Imagen</string>
+	<string name="notify_permission_denied">Permiso de notificaciones denegado, así que siguen desactivadas</string>
+	<string name="notify_blocked">Las notificaciones de esta aplicación están desactivadas en los ajustes de Android; actívelas allí</string>
+	<string name="notify_settings_failed">No se pudieron abrir los ajustes de notificaciones</string>
+	<!-- Background listening -->
+	<string name="background_listening">Escucha en segundo plano</string>
+	<string name="background_listen">Seguir escuchando con la pantalla apagada</string>
+	<string name="battery_settings">Ajustes de batería…</string>
+	<string name="battery_settings_failed">No se pudieron abrir los ajustes de batería</string>
+	<string name="background_listening_prompt">La aplicación sigue recibiendo con la pantalla apagada o con otra aplicación delante, y sigue enviando confirmaciones, repeticiones y balizas según los ajustes. Mientras escucha se muestra una notificación; toque Detener en ella para parar hasta que abra la aplicación otra vez. Cerrar la aplicación (deslizándola o con Forzar cierre) también la detiene.\n\nGasta más batería. En algunos teléfonos (Samsung entre ellos) ponga la aplicación en Sin restricciones en Ajustes de batería… para que Android no la detenga.\n\nCon el bloqueo de la aplicación activado, también se pide desbloquear al volver después de más de un minuto fuera.\n\n¿Activar?</string>
+	<string name="background_channel">Escucha en segundo plano</string>
+	<string name="background_channel_description">Se muestra mientras la aplicación sigue escuchando en segundo plano</string>
+	<string name="background_notification_title">Escuchando en segundo plano</string>
+	<string name="background_notification_text">Rattlegram++ está recibiendo. Toque para abrir.</string>
+	<string name="background_stop">Detener</string>
+	<!-- Input level meter -->
+	<string name="show_input_level">Mostrar nivel de entrada</string>
+	<string name="input_level">Nivel de entrada</string>
+	<string name="level_silent">No entra señal</string>
+	<string name="level_low">Bajo</string>
+	<string name="level_good">Bueno</string>
+	<string name="level_loud">Alto</string>
+	<string name="level_clipping">Demasiado alto (satura)</string>
+	<!-- Radio errors, shown inside other messages -->
+	<string name="rig_error_model">Hamlib no conoce el modelo de radio %1$d</string>
+	<string name="rig_error_not_keyed">la radio no empezó a transmitir</string>
+	<string name="rig_error_still_keyed">la radio sigue transmitiendo</string>
+	<string name="rig_error_interrupted">interrumpido</string>
+	<!-- Hamlib's error codes 0 to 22, to translate its own English texts; empty where those are used -->
+	<string-array name="rig_errors">
+		<item>Sin error</item>
+		<item>Parámetro no válido</item>
+		<item>Configuración no válida</item>
+		<item>Falta memoria</item>
+		<item>Función aún no implementada</item>
+		<item>La radio no respondió a tiempo</item>
+		<item>Error de entrada o salida</item>
+		<item>Error interno de Hamlib</item>
+		<item>Error de protocolo</item>
+		<item>La radio rechazó la orden</item>
+		<item>Orden ejecutada, pero con el valor recortado</item>
+		<item>Función no disponible</item>
+		<item>No se puede elegir ese VFO</item>
+		<item>Error de comunicación en el bus</item>
+		<item>Colisión en el bus</item>
+		<item>Argumento no válido</item>
+		<item>VFO no válido</item>
+		<item>Valor fuera de los límites de la función</item>
+		<item>Función obsoleta</item>
+		<item>Error de seguridad</item>
+		<item>La radio no está encendida</item>
+		<item>Límite superado</item>
+		<item>Acceso denegado (¿otro programa usa el puerto?)</item>
+	</string-array>
+</resources>

@@ -6,4 +6,13 @@
 	<color name="thin">#FF2F2F2F</color>
 	<color name="white">#FFFFFFFF</color>
 	<color name="tint">#FFFFFFFF</color>
+	<color name="radiogram_routine">#FF2E7D32</color>
+	<color name="radiogram_urgent">#FFB45309</color>
+	<color name="radiogram_welfare">#FF1565C0</color>
+	<color name="radiogram_emergency">#FFC62828</color>
+	<color name="radiogram_background">#FF121212</color>
+	<color name="radiogram_text">#FFFFFFFF</color>
+	<color name="radiogram_missing">#FFFF8A80</color>
+	<color name="radiogram_button">#FF90CAF9</color>
+	<color name="radiogram_button_text">#FF000000</color>
 </resources>

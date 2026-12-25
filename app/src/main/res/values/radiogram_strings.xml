@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radiogram feature. Same keys in values and values-es -->
+<resources>
+    <string name="radiogram_button">Radiogram</string>
+    <string name="radiogram_title">Radiogram</string>
+    <string name="radiogram_heading">RADIOGRAM</string>
+    <string name="radiogram_number">Number</string>
+    <string name="radiogram_priority">Priority</string>
+    <string name="radiogram_routine">Routine</string>
+    <string name="radiogram_urgent">Priority</string>
+    <string name="radiogram_welfare">Welfare</string>
+    <string name="radiogram_emergency">Emergency</string>
+    <string name="radiogram_station">Station of origin</string>
+    <string name="radiogram_place">Place of origin</string>
+    <string name="radiogram_time">Date and time received</string>
+    <string name="radiogram_addressee">Addressed to</string>
+    <string name="radiogram_message">Message</string>
+    <!-- Short, so both fit in one row -->
+    <string name="radiogram_word_count">Words</string>
+    <string name="radiogram_view_time">Date and time</string>
+    <string name="radiogram_sender">Sender</string>
+    <string name="radiogram_operator">For the radio operator only</string>
+    <string name="radiogram_received_from">Received from</string>
+    <string name="radiogram_sent_to">Sent to</string>
+    <string name="radiogram_no_time">No date or time</string>
+    <string name="radiogram_time_now">Now</string>
+    <string name="radiogram_time_set">Edit</string>
+    <string name="radiogram_time_clear">Clear</string>
+    <string name="radiogram_not_encrypted">Radiograms are always sent unencrypted</string>
+    <string name="radiogram_send">Send radiogram</string>
+    <string name="radiogram_back">Back</string>
+    <string name="radiogram_clear">Clear the form</string>
+    <string name="radiogram_clear_prompt">Clear everything typed in the form?</string>
+    <string name="radiogram_required">Fill this in</string>
+    <string name="radiogram_fill_in">Number, station of origin and message are needed</string>
+    <string name="radiogram_too_long">Too long to send. Shorten the message.</string>
+    <string name="radiogram_number_value">No. %1$s</string>
+    <string name="radiogram_addressee_value">To: %1$s</string>
+    <string name="radiogram_sending">Sending… %1$d of %2$d parts sent</string>
+    <string name="radiogram_sent">Sent</string>
+    <string name="radiogram_interrupted">Sending stopped: %1$d of %2$d parts sent</string>
+    <string name="radiogram_complete">Received complete</string>
+    <string name="radiogram_mixed">INCOMPLETE: the parts received do not match each other</string>
+    <string name="radiogram_ask_again">Ask %1$s to open radiogram %2$s and send it again. What arrives completes this one.</string>
+    <string name="radiogram_part">Part %1$d of %2$d</string>
+    <string name="radiogram_not_arrived">(has not arrived)</string>
+    <string name="radiogram_view_image">Image</string>
+    <string name="radiogram_view_pdf" translatable="false">PDF</string>
+    <string name="radiogram_pdf">Download PDF</string>
+    <string name="radiogram_stop">Stop</string>
+    <string name="radiogram_send_again">Resend</string>
+    <string name="radiogram_send_all">The whole radiogram</string>
+    <string name="radiogram_image_description">The radiogram as the paper form</string>
+    <string name="radiogram_zoom_in">Enlarge</string>
+    <string name="radiogram_zoom_out">Reduce</string>
+    <string name="radiogram_save_image">Save image</string>
+    <string name="radiogram_image_saved">Image saved in the gallery (Pictures/Rattlegram++):\n%1$s</string>
+    <string name="radiogram_image_saved_chosen">Image saved</string>
+    <string name="radiogram_image_no_app">No app on this phone opens images</string>
+    <string name="radiogram_image_failed">Could not save the image</string>
+    <string name="radiogram_pdf_one">This radiogram (A5 sheet)</string>
+    <string name="radiogram_pdf_copies">Two copies on an A4 sheet</string>
+    <string name="radiogram_pdf_with">A4 sheet, together with No. %1$s, %2$s</string>
+    <string name="radiogram_pdf_saved">PDF saved in Downloads:\n%1$s</string>
+    <string name="radiogram_pdf_saved_chosen">PDF saved</string>
+    <string name="radiogram_pdf_open">Open</string>
+    <string name="radiogram_pdf_no_app">No app on this phone opens PDFs</string>
+    <string name="radiogram_pdf_failed">Could not save the PDF</string>
+    <string name="radiogram_busy">Still transmitting. Try again when it has finished.</string>
+    <string name="radiogram_already_received">Radiogram %1$s arrived again; it was already complete</string>
+    <string name="radiogram_notify">Radiogram No. %1$s. %2$s</string>
+    <plurals name="radiogram_words">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <plurals name="radiogram_size">
+        <item quantity="one">Goes out in %1$d message, about %2$d seconds</item>
+        <item quantity="other">Goes out in %1$d messages, about %2$d seconds</item>
+    </plurals>
+    <plurals name="radiogram_missing">
+        <item quantity="one">INCOMPLETE: part %1$s of %2$d is missing</item>
+        <item quantity="other">INCOMPLETE: parts %1$s of %2$d are missing</item>
+    </plurals>
+    <string name="radiogram_close">Close</string>
+    <string-array name="radiogram_months">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+    <!-- The sheet in the image and the PDF -->
+    <string name="radiogram_sheet_title">MESSAGE</string>
+    <string name="radiogram_sheet_continued">MESSAGE No. %1$s (continued, sheet %2$d of %3$d)</string>
+    <string name="radiogram_sheet_continues">(continues on sheet 2)</string>
+    <string name="radiogram_sheet_mark_one">(check one)</string>
+    <string name="radiogram_sheet_date">DATE</string>
+    <string name="radiogram_sheet_hour">TIME</string>
+    <string-array name="radiogram_sheet_headings">
+        <item>NUMBER</item>
+        <item>PRIORITY</item>
+        <item>STATION OF ORIGIN</item>
+        <item>WORD COUNT</item>
+        <item>PLACE OF ORIGIN</item>
+        <item>TIME RECEIVED</item>
+        <item>DATE RECEIVED</item>
+    </string-array>
+</resources>

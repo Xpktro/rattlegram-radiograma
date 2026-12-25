@@ -11,6 +11,7 @@ import android.provider.Settings;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 
 /**
  * Optional "new message" notifications, shown only while the app is not on screen (for example with
@@ -31,12 +32,17 @@ final class MessageNotifier {
         this.context = context.getApplicationContext();
     }
 
+    /** In the language chosen in the app, which the application context does not follow before Android 13. */
+    private String text(int id, Object... args) {
+        return ContextCompat.getContextForLanguage(context).getString(id, args);
+    }
+
     void createChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
             return;
         NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
-                context.getString(R.string.notify_channel), NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription(context.getString(R.string.notify_channel_description));
+                text(R.string.notify_channel), NotificationManager.IMPORTANCE_HIGH);
+        channel.setDescription(text(R.string.notify_channel_description));
         channel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
         NotificationManager nm = context.getSystemService(NotificationManager.class);
         if (nm != null)
@@ -56,11 +62,11 @@ final class MessageNotifier {
     void notifyMessage(String call, String text, boolean hideContent) {
         if (!allowed())
             return;
-        String generic = context.getString(R.string.notify_new_message);
-        String title = hideContent ? context.getString(R.string.app_name) : context.getString(R.string.notify_from, call);
+        String generic = text(R.string.notify_new_message);
+        String title = hideContent ? text(R.string.app_name) : text(R.string.notify_from, call);
         String body = hideContent ? generic : text;
         Notification publicVersion = base()
-                .setContentTitle(context.getString(R.string.app_name))
+                .setContentTitle(text(R.string.app_name))
                 .setContentText(generic)
                 .build();
         NotificationCompat.Builder b = base()

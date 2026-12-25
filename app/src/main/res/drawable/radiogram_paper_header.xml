@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The band with the name of the form, inside the outline of the sheet -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="1dp" android:insetTop="1dp" android:insetRight="1dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/radiogram_band" />
+        <corners android:topLeftRadius="7dp" android:topRightRadius="7dp" />
+    </shape>
+</inset>

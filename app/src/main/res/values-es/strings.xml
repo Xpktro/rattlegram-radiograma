@@ -115,10 +115,11 @@ Lo que se graba con el micrófono sólo se usa para el decodificador COFDMTV y p
 Rattlegram Plus Plus usa una memoria temporal muy pequeña y volátil, y la sobrescribe constantemente con datos nuevos del micrófono.
 El mensaje de texto que resulta del decodificador COFDMTV es el único dato que se guarda de forma permanente en su teléfono.</string>
 	<string name="about">Acerca de Rattlegram Plus Plus</string>
-	<string name="about_text">Rattlegram Plus Plus %1$s
-\n\npor doodlecomms\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus
-\n\nInformar de un problema o sugerir una función:\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus/issues
-\n\nBasado en Rattlegram Plus de BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
+	<string name="about_text">Rattlegram Radiograma %1$s
+\nhttps://github.com/Xpktro/rattlegram-radiograma
+\n\nInformar de un problema o sugerir una función:\nhttps://github.com/Xpktro/rattlegram-radiograma/issues
+\n\nBasado en Rattlegram Plus Plus de doodlecomms\nhttps://github.com/doodlecomms/Rattlegram_Plus_Plus
+\n\nen Rattlegram Plus de BI3BJU\nhttps://github.com/BI3BJU/Rattlegram_Plus
 \n\ny en Rattlegram, Copyright 2022 aicodix GmbH\nhttps://github.com/aicodix/rattlegram
 \n\nLea el descargo de responsabilidad (DISCLAIMER) al final de esta página.
 \n\nRattlegram Plus Plus transmite mensajes de texto cortos como audio codificado en COFDMTV y se basa en software de código abierto:

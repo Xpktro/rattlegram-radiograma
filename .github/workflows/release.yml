@@ -1,5 +1,7 @@
 # Every push and pull request: unit tests.
-# A tag such as radiograma-v1.5.1: unit tests, then the signed release APK in a GitHub Release.
+# A tag such as v1.5.0: unit tests, then the signed release APK in a GitHub Release.
+# The number is the one of the Rattlegram Plus Plus version underneath. It must match versionName,
+# and .github/release-notes/ must hold the notes, for example v1.5.0.md.
 #
 # Repository secrets for the release (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the signing key file (.jks), as base64
@@ -12,7 +14,7 @@ name: Build
 on:
   push:
     branches: ['**']
-    tags: ['radiograma-v*']
+    tags: ['v*']
   pull_request:
 
 permissions:
@@ -36,13 +38,24 @@ jobs:
         run: ./gradlew --console=plain testReleaseUnitTest
 
   release:
-    if: startsWith(github.ref, 'refs/tags/radiograma-v')
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+      - name: Check the tag
+        run: |
+          version=$(sed -n 's/^ *versionName "\(.*\)".*/\1/p' app/build.gradle)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but versionName is $version, so no APK is published."
+            exit 1
+          fi
+          if [ ! -s ".github/release-notes/$GITHUB_REF_NAME.md" ]; then
+            echo "::error::.github/release-notes/$GITHUB_REF_NAME.md is missing, so no APK is published."
+            exit 1
+          fi
       - name: Set up the signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -83,7 +96,11 @@ jobs:
       - name: Publish the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" RattlegramRadiograma.apk --repo "$GITHUB_REPOSITORY" --title "Rattlegram Radiograma ${GITHUB_REF_NAME#radiograma-}" --generate-notes
+        run: |
+          cp ".github/release-notes/$GITHUB_REF_NAME.md" "$RUNNER_TEMP/notes.md"
+          printf '\nSHA-256: %s\n' "$(sha256sum RattlegramRadiograma.apk | cut -d ' ' -f 1)" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" RattlegramRadiograma.apk --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Rattlegram Radiograma ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
       - name: Remove the signing key
         if: always()
         run: rm -f keystore.properties "$RUNNER_TEMP/release.jks"
